@@ -37,6 +37,27 @@ For the French Alps resorts (Les 2 Alpes, Alpe d'Huez and Val Thorens), the loca
 
 **Important V1 limitation:** local pages are linked, not ingested. The live charts are generated from Open-Meteo model feeds; Infonieve and French resort pages are manual cross-check sources in this version. No third-party comments or snow-report data are scraped or republished. Automated use of Infonieve data would require a permitted structured feed/API and appropriate access rights.
 
+## Universal forecast cross-checks
+
+Windy and Snow-Forecast are now shown for **all seven resorts**, regardless of country.
+
+- **Windy:** the dashboard creates a location-specific Windy map link using the selected resort's middle-elevation coordinates and opens the snow overlay. Choose/compare the available models inside Windy. Windy's URL parameter documentation describes links using an overlay plus latitude, longitude and zoom.
+- **Snow-Forecast:** the dashboard links to the resort's top-mountain forecast. These pages also provide selectable top / middle / base elevations where supported.
+  - La Molina: [Snow-Forecast](https://www.snow-forecast.com/resorts/La-Molina/6day/top)
+  - Baqueira/Beret: [Snow-Forecast](https://www.snow-forecast.com/resorts/Baqueira-Beret/6day/top)
+  - Grandvalira: [Pas de la Casa sector](https://www.snow-forecast.com/resorts/Pas-de-la-Casa/6day/top). Snow-Forecast lists Grandvalira as individual sectors rather than one combined domain forecast, so this is a representative sector link, not a whole-domain forecast.
+  - Boí Taüll: [Snow-Forecast](https://www.snow-forecast.com/resorts/Boi-Taull/6day/top)
+  - Les 2 Alpes: [Snow-Forecast](https://www.snow-forecast.com/resorts/Les-Deux-Alpes/6day/top)
+  - Alpe d'Huez: [Snow-Forecast](https://www.snow-forecast.com/resorts/Alpe-d-Huez/6day/top)
+  - Val Thorens: [Snow-Forecast](https://www.snow-forecast.com/resorts/Val-Thorens/6day/top)
+
+These services are **external review sources**, not direct inputs to the in-app numerical consensus in V1. This separation is intentional:
+- Windy is a visualisation platform for multiple numerical weather models. Some models shown in Windy may overlap with model families already requested from Open-Meteo, so it should not automatically be counted as another independent forecast.
+- Snow-Forecast says its raw weather input is NOAA GFS, then it estimates surface conditions across a roughly 1 km digital elevation model using lapse rates and its own snow conversion. This gives it useful mountain-specific processing, but its underlying weather input overlaps with GFS.
+- The dashboard does not scrape, embed or republish their data. It opens their original pages for side-by-side human review.
+
+Windy Point Forecast API is a separate paid product for production machine-readable data; its testing API is explicitly for development only and returns modified/shuffled data. Windy's published Point Forecast Professional plan is €990/year, and ECMWF data is excluded from that product. For this free V1, use the public Windy website link instead of integrating its API. Review current [Windy Point Forecast terms](https://api.windy.com/point-forecast/pricing) before considering an API integration.
+
 ## Forecast interpretation
 
 - The central snowfall estimate is the median of the model feeds that successfully return data.
