@@ -461,7 +461,8 @@ function renderChart(){
   $('total72').textContent=fmt(total72.mid)+' cm';
   $('total24').textContent=fmt(total24.mid)+' cm';
   $('peakWindow').textContent=Number.isFinite(peak.mid)&&peak.mid>0.05?dateLabel(peak.start)+' · '+fmt(peak.mid)+'cm':'Sin pico claro';
-  const isPhone=window.matchMedia('(max-width: 720px)').matches;\n  const w=isPhone?390:920,h=isPhone?235:270,left=isPhone?36:46,right=isPhone?8:16,top:18,bottom=isPhone?42:52,plotW=w-left-right,plotH=h-top-bottom,slot=plotW/windows.length;
+  const isPhone=window.matchMedia('(max-width: 720px)').matches;
+  const w=isPhone?390:920,h=isPhone?235:270,left=isPhone?36:46,right=isPhone?8:16,top=18,bottom=isPhone?42:52,plotW=w-left-right,plotH=h-top-bottom,slot=plotW/windows.length;
   const maxVal=Math.max(2,...windows.map(x=>Number.isFinite(x.high)?x.high:0));
   const axisMax=Math.ceil(maxVal*1.15*2)/2;
   let svg='';
