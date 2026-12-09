@@ -92,6 +92,17 @@ Expected URL: https://scotiepipen23.github.io/Ski-forecast-pepito/
 
 Commits to `main` automatically trigger deployment.
 
+## Mobile layout
+
+The dashboard is responsive and has been tuned for Safari on modern iPhones (including iPhone 15 and later):
+
+- Uses the iOS safe-area insets for notches, the Dynamic Island and bottom home indicator.
+- Keeps the resort selector and action buttons full-width and touch-friendly.
+- Renders the 72-hour snowfall chart at a phone-sized SVG viewBox so labels stay readable without forced horizontal scrolling.
+- Replaces the wide desktop elevation table with compact 4-column, time-labelled heatmap cells on small screens.
+- Stacks source cards and keeps the model comparison and condition summaries compact.
+- Re-renders the snowfall chart when rotating between portrait and landscape breakpoints.
+
 ## Local preview
 
 Run `python3 -m http.server 8080` from the repository folder and open http://localhost:8080.
