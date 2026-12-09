@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c2c">
+<meta name="description" content="Previsión de nieve multiestación para Pirineos y Alpes.">
+<title>Ski Forecast · Multi-resort Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1421;--panel:#142235;--panel2:#1a2c43;--text:#edf4fb;--muted:#9fb1c5;--line:#2b4059;--blue:#77c7ff;--green:#73d6a0;--amber:#ffd17a;--red:#ff9a9a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0d1b2b,#08111d 70%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}.wrap{max-width:1080px;margin:auto;padding:20px 16px 46px}
+.hero{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(120deg,#193955,#15253a 65%,#182b3d)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;color:#b9d9ef;font-size:10px;font-weight:800}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.04;margin:8px 0}.sub{color:#c3d2e0;max-width:700px;margin:0}
+.select-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:18px}
+.select-wrap{display:flex;flex-direction:column;gap:5px;min-width:min(100%,300px);flex:1}
+label{font-size:11px;color:#c5d6e5;font-weight:750}
+select{appearance:none;background:#0d1d2c;color:var(--text);border:1px solid #45617c;border-radius:11px;padding:12px 40px 12px 13px;font:inherit;font-weight:750;min-width:100%;background-image:linear-gradient(45deg,transparent 50%,#b8d5eb 50%),linear-gradient(135deg,#b8d5eb 50%,transparent 50%);background-position:calc(100% - 18px) 18px,calc(100% - 12px) 18px;background-size:6px 6px;background-repeat:no-repeat}
+button{border:0;border-radius:11px;padding:10px 15px;font-weight:750;background:#b8e4ff;color:#092036;cursor:pointer}
+button.secondary{background:#263c54;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.stamp,.note{font-size:12px;color:var(--muted);margin-top:10px}
+.profile{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.pill{display:inline-block;color:#c8e7ff;background:#213b54;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800}
+.profile-desc{font-size:11px;color:#bfd0de}
+.section{margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
+h2{font-size:19px;margin:0}.section-sub{color:var(--muted);font-size:12px;margin:3px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:5px;background:#0f1d2c;border:1px solid var(--line);padding:4px;border-radius:12px}
+.tabs button{background:transparent;color:var(--muted);padding:7px 10px;font-size:12px}
+.tabs button[aria-pressed=true]{background:#28445e;color:#fff}
+.chart-summary{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:13px 0 2px}
+.chart-summary strong{font-size:27px}.chart-summary span{font-size:12px;color:var(--muted)}
+.chart-scroll,.heat-wrap{overflow-x:auto;margin-top:8px}
+#snowChart{width:100%;min-width:620px;height:auto;display:block}
+.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:4px}
+.key{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;background:#77c7ff}
+.whisker{width:2px;height:14px;background:#e4f3ff;display:inline-block;margin:0 4px}
+.alt-label{font-size:13px;color:#cbdced;font-weight:750}
+.heat-table{width:100%;min-width:760px;border-collapse:separate;border-spacing:4px}
+.heat-table th{font-size:10px;font-weight:650;color:var(--muted);text-align:center;padding:3px 2px;white-space:nowrap}
+.heat-table th:first-child{text-align:left;min-width:155px}
+.heat-table td{padding:9px 5px;text-align:center;border-radius:7px;font-size:11px;font-weight:750;min-width:44px}
+.heat-table td:first-child{text-align:left;background:#192b40;font-weight:700;min-width:155px}
+.heat-row-meta{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}
+.s0{background:#1b2e43;color:#93a8bd}.s1{background:#274e69;color:#e3f5ff}.s2{background:#36759a;color:#fff}.s3{background:#69afd0;color:#061827}.s4{background:#b8e4ff;color:#061827}
+.heat-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:10px}
+.heat-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.conf-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:center}
+.conf-number{font-size:29px;font-weight:850;margin:2px 0}.confidence{display:inline-block;font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;background:#244c42;color:#b8f0d7}
+.confidence.medium{background:#59451c;color:#ffe0a0}.confidence.low{background:#542d36;color:#ffd2d2}
+.model-row{display:grid;grid-template-columns:115px 1fr 58px;align-items:center;gap:8px;margin:9px 0;font-size:12px}
+.model-name{color:#c7d7e7}.track{height:9px;background:#0c1927;border-radius:20px;overflow:hidden}.bar{height:100%;border-radius:20px;background:linear-gradient(90deg,#4d94c0,#9bdcff)}
+.conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.condition{background:#192b40;border:1px solid var(--line);border-radius:13px;padding:12px}
+.condition strong{display:block;font-size:21px}.condition span{font-size:11px;color:var(--muted)}
+.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.source-link{display:block;text-decoration:none;background:#192b40;border:1px solid var(--line);padding:13px;border-radius:13px;transition:border-color .15s}
+.source-link:hover{border-color:#77c7ff}.source-link strong{display:block;color:#edf4fb;font-size:13px}.source-link span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.rider-note{border-left:2px solid #456780;padding-left:10px;color:var(--muted);font-size:11px;margin-top:12px}
+.footer{margin-top:25px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.error{color:var(--red)}.loading{color:var(--blue)}
+@media(max-width:720px){.wrap{padding:12px 12px 34px}.hero{padding:18px}.conditions{grid-template-columns:1fr}.source-grid{grid-template-columns:1fr}.conf-layout{grid-template-columns:1fr;gap:8px}.section-head{align-items:start;flex-direction:column}.chart-summary{gap:12px}.chart-summary strong{font-size:24px}.actions{width:100%}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div class="eyebrow">Mountain forecast · Pyrenees & Alps</div>
+  <h1>SKI FORECAST<br>Multi-resort Intelligence</h1>
+  <p class="sub">Una vista sencilla de nieve, altitud y acuerdo entre modelos para tus estaciones favoritas.</p>
+  <div class="select-row">
+    <div class="select-wrap">
+      <label for="resortSelect">SELECCIONA UNA ESTACIÓN</label>
+      <select id="resortSelect" aria-label="Selecciona una estación">
+        <option value="la-molina">La Molina · Pirineo catalán</option>
+        <option value="baqueira-beret">Baqueira Beret · Val d'Aran</option>
+        <option value="grandvalira">Grandvalira · Andorra</option>
+        <option value="boi-taull">Boí Taüll · Alta Ribagorça</option>
+        <option value="les-2-alpes">Les 2 Alpes · Alpes franceses</option>
+        <option value="alpe-dhuez">Alpe d'Huez · Alpes franceses</option>
+        <option value="val-thorens">Val Thorens · Alpes franceses</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button id="run">↻ Actualizar</button>
+      <button class="secondary" id="share">Compartir</button>
+    </div>
+  </div>
+  <div class="profile"><span id="regionPill" class="pill">Pirineos · Infonieve</span><span id="profileDesc" class="profile-desc">Parte local de nieve, webcams y comentarios de usuarios.</span></div>
+  <div class="stamp" id="status">Preparado para consultar previsiones.</div>
+  <div class="stamp" id="updated">Sin actualización todavía</div>
+</header>
+
+<section class="section">
+  <div class="section-head">
+    <div><h2>01 · Nieve en las próximas 72 horas</h2><p class="section-sub">Centímetros previstos por cada ventana de 3 horas.</p></div>
+    <div class="tabs" role="group" aria-label="Seleccionar altitud">
+      <button data-band="0" aria-pressed="false">Base</button>
+      <button data-band="1" aria-pressed="true">Media</button>
+      <button data-band="2" aria-pressed="false">Cima</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="chart-head"><div class="alt-label" id="chartBand">Cota media</div><span class="note" style="margin:0">Mediana de modelos disponibles</span></div>
+    <div class="chart-summary">
+      <div><strong id="total72">— cm</strong><span> nieve en 72h</span></div>
+      <div><strong id="total24">— cm</strong><span> próximas 24h</span></div>
+      <div><strong id="peakWindow">—</strong><span> ventana más intensa</span></div>
+    </div>
+    <div class="chart-scroll"><svg id="snowChart" viewBox="0 0 920 270" role="img" aria-label="Previsión de nieve por ventanas de tres horas"></svg></div>
+    <div class="legend"><span class="key"><i class="swatch"></i>Mediana prevista</span><span class="key"><i class="whisker"></i>Rango entre modelos</span></div>
+    <p class="note">Nieve nueva por intervalo, no profundidad total en pista. Las cifras pueden variar entre actualizaciones.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2>02 · ¿Dónde nevará?</h2><p class="section-sub">Nieve prevista cada 6 horas según altitud.</p></div></div>
+  <div class="card">
+    <div class="heat-wrap" id="heatmap"><p class="note">Esperando datos.</p></div>
+    <div class="heat-legend">
+      <span><i class="s0"></i>0 cm</span><span><i class="s1"></i>0–1 cm</span><span><i class="s2"></i>1–3 cm</span><span><i class="s3"></i>3–6 cm</span><span><i class="s4"></i>6+ cm</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2>03 · Acuerdo entre modelos</h2><p class="section-sub">Comparación de la nieve total prevista en 72h para la altitud seleccionada.</p></div></div>
+  <div class="card conf-layout">
+    <div>
+      <div class="alt-label">Previsión central · P50</div>
+      <div class="conf-number" id="consensusTotal">— cm</div>
+      <div id="agreementBadge" class="confidence medium">Calculando acuerdo</div>
+      <p class="note" id="agreementText">La dispersión entre modelos indica incertidumbre.</p>
+    </div>
+    <div id="modelBars"><p class="note">Comparación pendiente.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2>04 · Condiciones de montaña</h2><p class="section-sub">Lectura rápida para la cota seleccionada.</p></div></div>
+  <div class="conditions">
+    <div class="condition"><span>Temperatura media · próximas 24h</span><strong id="temp24">— °C</strong></div>
+    <div class="condition"><span>Racha máxima · próximas 24h</span><strong id="gust24">— km/h</strong></div>
+    <div class="condition"><span>Visibilidad media · próximas 24h</span><strong id="vis24">— km</strong></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2 id="localTitle">05 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
+  <div class="card">
+    <div class="source-grid" id="localSources"></div>
+    <p class="rider-note" id="localNote">Los informes de usuarios son observaciones subjetivas. Revisa siempre la fecha del parte y el sector descrito. No se mezclan con la predicción meteorológica.</p>
+  </div>
+</section>
+
+<footer class="footer">Previsión meteorológica: Open-Meteo, con Météo-France Seamless, ECMWF IFS e ICON Seamless cuando están disponibles. El sistema intenta consultar cada modelo por separado y muestra una mediana y un rango; no es una mezcla ponderada ni una probabilidad calibrada. Los enlaces locales son referencias externas y no se extraen automáticamente en esta V1. Los puntos de altitud son representativos, no previsiones exactas de cada pista. No es un boletín de aludes ni una garantía de apertura de remontes. Comprueba los avisos oficiales antes de salir.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const MODEL_DEFS=[
+  {id:'meteofrance_seamless',label:'Météo-France'},
+  {id:'ecmwf_ifs025',label:'ECMWF IFS'},
+  {id:'icon_seamless',label:'ICON'}
+];
+const RESORTS={
+ 'la-molina':{
+   name:'La Molina',region:'Pirineo catalán · España',profile:'Pirineos · Infonieve',
+   profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
+   bands:[
+    {name:'Base',alt:1667,lat:42.3370,lon:1.9415},
+    {name:'Media',alt:2100,lat:42.3370,lon:1.9415},
+    {name:'Cima',alt:2537,lat:42.3370,lon:1.9415}
+   ],
+   sourceNote:'Infonieve muestra parte de nieve, espesores, calidad, pistas/remontes y un apartado de valoraciones de usuarios. En V1 abrimos esas páginas directamente; no importamos sus comentarios.',
+   links:[
+    {title:'Infonieve · parte de nieve',desc:'Espesores, calidad y pistas abiertas.',url:'https://www.infonieve.es/estacion-esqui/la-molina/parte-de-nieve/'},
+    {title:'Infonieve · partes de usuarios',desc:'Comentarios de esquiadores.',url:'https://www.infonieve.es/estacion-esqui/la-molina/partes-usuarios/'},
+    {title:'La Molina · web oficial',desc:'Información de la estación y webcams.',url:'https://www.lamolina.cat/'}
+   ]
+ },
+ 'baqueira-beret':{
+   name:'Baqueira Beret',region:'Val d’Aran · España',profile:'Pirineos · Infonieve',
+   profileDesc:'Parte local de nieve, sectores, webcams y comentarios de usuarios.',
+   bands:[
+    {name:'Base',alt:1470,lat:42.69685,lon:0.93410},
+    {name:'Media',alt:2030,lat:42.68454,lon:0.96278},
+    {name:'Cima',alt:2580,lat:42.70939,lon:0.99597}
+   ],
+   sourceNote:'Los puntos de cota siguen referencias aproximadas de la zona Baqueira–Solei–Baciver. Infonieve es la referencia local de parte y comentarios; el pronóstico gráfico procede de modelos meteorológicos.',
+   links:[
+    {title:'Infonieve · parte de nieve',desc:'Espesores, calidad y sectores abiertos.',url:'https://www.infonieve.es/estacion-esqui/baqueira-beret/parte-de-nieve/'},
+    {title:'Infonieve · partes de usuarios',desc:'Comentarios de esquiadores.',url:'https://www.infonieve.es/estacion-esqui/baqueira-beret/partes-usuarios/'},
+    {title:'Baqueira Beret · web oficial',desc:'Información oficial y webcams.',url:'https://www.baqueira.es/'}
+   ]
+ },
+ 'grandvalira':{
+   name:'Grandvalira',region:'Andorra · Pirineos',profile:'Andorra · Infonieve + Grandvalira',
+   profileDesc:'Parte local Infonieve y previsión oficial de Grandvalira por sectores.',
+   bands:[
+    {name:'Base',alt:1710,lat:42.5425,lon:1.7330},
+    {name:'Media',alt:2200,lat:42.5425,lon:1.7330},
+    {name:'Cima',alt:2640,lat:42.5425,lon:1.7330}
+   ],
+   sourceNote:'Grandvalira tiene varios sectores y microclimas; estas tres cotas son una representación general del dominio, no sustituyen la previsión sectorial. Consulta especialmente Grau Roig / Pas de la Casa o Soldeu / El Tarter según dónde vayas a esquiar.',
+   links:[
+    {title:'Infonieve · parte de nieve',desc:'Espesores, pistas, remontes y comentarios.',url:'https://www.infonieve.es/estacion-esqui/grandvalira/parte-de-nieve/'},
+    {title:'Infonieve · partes de usuarios',desc:'Comentarios de esquiadores.',url:'https://www.infonieve.es/estacion-esqui/grandvalira/partes-usuarios/'},
+    {title:'Grandvalira · meteo por sectores',desc:'Previsión y condiciones oficiales.',url:'https://www.grandvalira.com/en/resort/weather'}
+   ]
+ },
+ 'boi-taull':{
+   name:'Boí Taüll',region:'Alta Ribagorça · España',profile:'Pirineos · Infonieve',
+   profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
+   bands:[
+    {name:'Base',alt:2040,lat:42.47789,lon:0.86818},
+    {name:'Media',alt:2390,lat:42.47789,lon:0.86818},
+    {name:'Cima',alt:2751,lat:42.47789,lon:0.86818}
+   ],
+   sourceNote:'Las tres alturas representan la base, una cota intermedia y la cota máxima publicada del dominio. Infonieve sirve para contrastar la nieve observada y las aperturas; los gráficos usan modelos meteorológicos.',
+   links:[
+    {title:'Infonieve · parte de nieve',desc:'Espesores, calidad y pistas abiertas.',url:'https://www.infonieve.es/estacion-esqui/boi-taull/parte-de-nieve/'},
+    {title:'Infonieve · estación y usuarios',desc:'Comentarios, webcams y datos de la estación.',url:'https://www.infonieve.es/estacion-esqui/boi-taull/'},
+    {title:'Boí Taüll · web oficial',desc:'Información oficial de la estación.',url:'https://www.boitaull.cat/'}
+   ]
+ },
+ 'les-2-alpes':{
+   name:'Les 2 Alpes',region:'Isère · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
+   profileDesc:'Parte meteorológico oficial, estado del dominio y previsión Snow-Forecast.',
+   bands:[
+    {name:'Base',alt:1650,lat:45.0077,lon:6.1256},
+    {name:'Media',alt:2600,lat:45.0077,lon:6.1256},
+    {name:'Cima',alt:3500,lat:45.0077,lon:6.1256}
+   ],
+   sourceNote:'Para Les 2 Alpes mantenemos el mismo perfil de fuentes que la aplicación específica: información oficial de la estación, webcams y Snow-Forecast como contraste externo.',
+   links:[
+    {title:'Les 2 Alpes · meteo oficial',desc:'Boletín meteorológico de la estación.',url:'https://www.les2alpes.com/hiver/live/meteo/'},
+    {title:'Les 2 Alpes · webcams y pistas',desc:'Webcams y estado en directo.',url:'https://www.les2alpes.com/hiver/live/'},
+    {title:'Snow-Forecast · Les 2 Alpes',desc:'Pronóstico por altura.',url:'https://www.snow-forecast.com/resorts/Les-Deux-Alpes/6day/top'}
+   ]
+ },
+ 'alpe-dhuez':{
+   name:'Alpe d’Huez',region:'Oisans · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
+   profileDesc:'Meteo oficial, webcams del dominio y previsión Snow-Forecast.',
+   bands:[
+    {name:'Base',alt:1860,lat:45.0910,lon:6.0680},
+    {name:'Media',alt:2590,lat:45.0910,lon:6.0680},
+    {name:'Cima',alt:3330,lat:45.0910,lon:6.0680}
+   ],
+   sourceNote:'Las cotas representan la estación, una referencia de media montaña y Pic Blanc. El dominio incluye sectores y pueblos conectados; las condiciones pueden variar entre laderas.',
+   links:[
+    {title:'Alpe d’Huez · meteo oficial',desc:'Parte météo por sectores y altitud.',url:'https://www.alpedhuez.com/en/weather/'},
+    {title:'Alpe d’Huez · webcams',desc:'Cámaras del dominio y condiciones visuales.',url:'https://www.alpedhuez.com/en/webcams'},
+    {title:'Snow-Forecast · Alpe d’Huez',desc:'Pronóstico por altura.',url:'https://www.snow-forecast.com/resorts/Alpe-d-Huez/6day/top'}
+   ]
+ },
+ 'val-thorens':{
+   name:'Val Thorens',region:'Savoie · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
+   profileDesc:'Meteo oficial, snow info, webcams y previsión Snow-Forecast.',
+   bands:[
+    {name:'Base',alt:2300,lat:45.2970,lon:6.5810},
+    {name:'Media',alt:2700,lat:45.2970,lon:6.5810},
+    {name:'Cima',alt:3230,lat:45.2970,lon:6.5810}
+   ],
+   sourceNote:'Las cotas representan resort, media montaña y el punto alto de Cime Caron / zona superior. Revisa también la información sectorial de Val Thorens–Orelle.',
+   links:[
+    {title:'Val Thorens · meteo oficial',desc:'Previsión y condiciones de nieve.',url:'https://www.valthorens.com/en/meteo/'},
+    {title:'Val Thorens · snow info',desc:'Pistas, remontes y estado de nieve.',url:'https://www.valthorens.com/en/infos-neige/'},
+    {title:'Snow-Forecast · Val Thorens',desc:'Pronóstico por altura y webcams.',url:'https://www.snow-forecast.com/resorts/Val-Thorens/6day/top'}
+   ]
+ }
+};
+let currentId='la-molina',packs=[],forecastStart=null,selectedBand=1,lastShareText='';
+const fmt=(n,d=1)=>Number.isFinite(Number(n))?Number(n).toFixed(d):'—';
+const addHours=(date,h)=>new Date(date.getTime()+h*3600000);
+const median=(values)=>{const a=values.filter(Number.isFinite).slice().sort((x,y)=>x-y);if(!a.length)return NaN;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dateLabel(date,withDate=false){return new Intl.DateTimeFormat('es-ES',withDate?{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}:{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).format(date)}
+function modelName(id){const m=MODEL_DEFS.find(x=>x.id===id);return m?m.label:id==='best_match'?'Best Match':id}
+function renderResortProfile(){
+  const resort=RESORTS[currentId];
+  $('regionPill').textContent=resort.profile;
+  $('profileDesc').textContent=resort.profileDesc;
+  $('localTitle').textContent='05 · Fuentes locales · '+resort.name;
+  $('localSubtitle').textContent=resort.region+' · parte de nieve, comentarios y webcams.';
+  $('localPill').textContent=currentId==='grandvalira'?'ANDORRA':(currentId==='les-2-alpes'||currentId==='alpe-dhuez'||currentId==='val-thorens'?'ALPES · FRANCIA':'PIRINEOS');
+  $('localSources').innerHTML=resort.links.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
+  $('localNote').textContent=resort.sourceNote+' Las fuentes externas se abren en su página original; esta V1 no descarga ni republica partes o comentarios.';
+  $('chartBand').textContent=resort.bands[selectedBand].name+' · '+resort.bands[selectedBand].alt.toLocaleString('es-ES')+'m';
+}
+async function requestModel(b,model){
+  const params=new URLSearchParams({
+    latitude:b.lat,longitude:b.lon,elevation:b.alt,
+    hourly:'temperature_2m,snowfall,precipitation_probability,wind_speed_10m,wind_gusts_10m,cloud_cover,visibility',
+    forecast_days:7,timezone:'Europe/Paris',models:model
+  });
+  const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString());
+  if(!response.ok)throw new Error(model+' respondió '+response.status);
+  const data=await response.json();
+  if(!data.hourly||!data.hourly.time)throw new Error(model+' sin datos horarios');
+  return {id:model,data};
+}
+async function getBand(b){
+  const results=await Promise.all(MODEL_DEFS.map(async m=>{try{return await requestModel(b,m.id)}catch(e){return null}}));
+  let usable=results.filter(Boolean);
+  if(!usable.length){
+    const params=new URLSearchParams({
+      latitude:b.lat,longitude:b.lon,elevation:b.alt,
+      hourly:'temperature_2m,snowfall,precipitation_probability,wind_speed_10m,wind_gusts_10m,cloud_cover,visibility',
+      forecast_days:7,timezone:'Europe/Paris'
+    });
+    const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString());
+    if(!response.ok)throw new Error('Open-Meteo respondió '+response.status+' para '+b.name);
+    const data=await response.json();
+    if(!data.hourly||!data.hourly.time)throw new Error('Sin datos horarios para '+b.name);
+    usable=[{id:'best_match',data}];
+  }
+  return {band:b,models:usable};
+}
+function modelMetric(model,key,start,end,mode){
+  const h=model.data.hourly,vals=[];
+  for(let i=0;i<h.time.length;i++){
+    const t=new Date(h.time[i]);
+    if(t>=start&&t<end){
+      const raw=h[key]&&h[key][i];
+      if(raw!==null&&raw!==undefined&&Number.isFinite(Number(raw)))vals.push(Number(raw));
+    }
+  }
+  if(!vals.length)return NaN;
+  if(mode==='sum')return vals.reduce((a,b)=>a+b,0);
+  if(mode==='max')return Math.max(...vals);
+  return vals.reduce((a,b)=>a+b,0)/vals.length;
+}
+function packStats(pack,key,start,end,mode){
+  const values=pack.models.map(m=>modelMetric(m,key,start,end,mode)).filter(Number.isFinite);
+  return {mid:median(values),low:values.length?Math.min(...values):NaN,high:values.length?Math.max(...values):NaN,values};
+}
+function renderChart(){
+  const pack=packs[selectedBand],end=addHours(forecastStart,72),windows=[];
+  for(let i=0;i<24;i++){const start=addHours(forecastStart,i*3),stop=addHours(start,3);windows.push({start,stop,...packStats(pack,'snowfall',start,stop,'sum')})}
+  const total72=packStats(pack,'snowfall',forecastStart,end,'sum');
+  const total24=packStats(pack,'snowfall',forecastStart,addHours(forecastStart,24),'sum');
+  const peak=windows.reduce((best,w)=>w.mid>best.mid?w:best,windows[0]);
+  $('chartBand').textContent=RESORTS[currentId].bands[selectedBand].name+' · '+RESORTS[currentId].bands[selectedBand].alt.toLocaleString('es-ES')+'m';
+  $('total72').textContent=fmt(total72.mid)+' cm';
+  $('total24').textContent=fmt(total24.mid)+' cm';
+  $('peakWindow').textContent=Number.isFinite(peak.mid)&&peak.mid>0.05?dateLabel(peak.start)+' · '+fmt(peak.mid)+'cm':'Sin pico claro';
+  const w=920,h=270,left=46,right=16,top=18,bottom=52,plotW=w-left-right,plotH=h-top-bottom,slot=plotW/windows.length;
+  const maxVal=Math.max(2,...windows.map(x=>Number.isFinite(x.high)?x.high:0));
+  const axisMax=Math.ceil(maxVal*1.15*2)/2;
+  let svg='';
+  for(let j=0;j<=4;j++){
+    const value=axisMax*j/4,y=top+plotH-(value/axisMax)*plotH;
+    svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#2b4059" stroke-width="1"/>';
+    svg+='<text x="'+(left-9)+'" y="'+(y+4)+'" fill="#9fb1c5" font-size="11" text-anchor="end">'+fmt(value,1)+'</text>';
+  }
+  windows.forEach((v,i)=>{
+    const x=left+i*slot+slot*.19,bw=slot*.62;
+    const mid=Number.isFinite(v.mid)?v.mid:0,lo=Number.isFinite(v.low)?v.low:0,hi=Number.isFinite(v.high)?v.high:mid;
+    const barH=(mid/axisMax)*plotH,y=top+plotH-barH;
+    const highY=top+plotH-(hi/axisMax)*plotH,lowY=top+plotH-(lo/axisMax)*plotH,cx=x+bw/2;
+    svg+='<line x1="'+cx+'" y1="'+highY+'" x2="'+cx+'" y2="'+lowY+'" stroke="#e4f3ff" stroke-width="2"/>';
+    svg+='<line x1="'+(cx-4)+'" y1="'+highY+'" x2="'+(cx+4)+'" y2="'+highY+'" stroke="#e4f3ff" stroke-width="1.5"/>';
+    svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(1,barH)+'" rx="3" fill="#77c7ff" opacity=".9"><title>'+esc(dateLabel(v.start,true))+': '+fmt(mid)+' cm (rango '+fmt(lo)+'–'+fmt(hi)+' cm)</title></rect>';
+    if(i%4===0)svg+='<text x="'+cx+'" y="'+(h-24)+'" fill="#b5c7d8" font-size="11" text-anchor="middle">'+esc(dateLabel(v.start))+'</text>';
+  });
+  svg+='<text x="12" y="13" fill="#9fb1c5" font-size="10">cm</text>';
+  $('snowChart').innerHTML=svg;
+  const modelTotals=pack.models.map(m=>({name:modelName(m.id),value:modelMetric(m,'snowfall',forecastStart,end,'sum')}));
+  renderAgreement(modelTotals,total72);
+  renderConditions();
+  lastShareText='SKI FORECAST · '+RESORTS[currentId].name+'\n'+$('updated').textContent+'\nAltitud: '+RESORTS[currentId].bands[selectedBand].name+' '+RESORTS[currentId].bands[selectedBand].alt+'m\nNieve próximas 24h: '+fmt(total24.mid)+' cm\nNieve próximas 72h: '+fmt(total72.mid)+' cm\nPico: '+$('peakWindow').textContent+'\nFuentes meteorológicas: Open-Meteo; fuentes locales enlazadas en el dashboard.';
+}
+function renderAgreement(modelTotals,total){
+  $('consensusTotal').textContent=fmt(total.mid)+' cm';
+  const n=modelTotals.filter(m=>Number.isFinite(m.value)).length;
+  const spread=Number.isFinite(total.low)&&Number.isFinite(total.high)?total.high-total.low:NaN;
+  const ratio=Number.isFinite(spread)?spread/Math.max(1,total.mid):Infinity;
+  let label='Acuerdo bajo',cls='low',explain='Los modelos muestran diferencias importantes.';
+  if(n<2){label='Pocos modelos';cls='low';explain='No hay suficientes modelos para evaluar el acuerdo.'}
+  else if(ratio<=.35){label='Buen acuerdo';cls='';explain='Las estimaciones disponibles están relativamente próximas.'}
+  else if(ratio<=.8){label='Acuerdo moderado';cls='medium';explain='Hay diferencias visibles; toma el total como orientativo.'}
+  $('agreementBadge').className='confidence '+cls;
+  $('agreementBadge').textContent=label;
+  $('agreementText').textContent=explain+(Number.isFinite(total.low)?' Rango: '+fmt(total.low)+'–'+fmt(total.high)+' cm.':'');
+  const maxVal=Math.max(1,...modelTotals.map(m=>Number.isFinite(m.value)?m.value:0));
+  $('modelBars').innerHTML=modelTotals.map(m=>{
+    const value=Number.isFinite(m.value)?m.value:NaN;
+    const width=Number.isFinite(value)?Math.max(0,Math.min(100,value/maxVal*100)):0;
+    return '<div class="model-row"><span class="model-name">'+esc(m.name)+'</span><div class="track"><div class="bar" style="width:'+width+'%"></div></div><span class="model-value">'+fmt(value)+' cm</span></div>';
+  }).join('')+'<p class="note">Mediana y rango entre los modelos disponibles; no es una probabilidad calibrada.</p>';
+}
+function heatClass(value){if(!Number.isFinite(value)||value<.05)return 's0';if(value<1)return 's1';if(value<3)return 's2';if(value<6)return 's3';return 's4'}
+function renderHeatmap(){
+  const windows=[];
+  for(let i=0;i<12;i++){const start=addHours(forecastStart,i*6);windows.push({start,stop:addHours(start,6)})}
+  let html='<table class="heat-table"><thead><tr><th>Altitud</th>';
+  windows.forEach((win,i)=>{html+='<th>'+(i%2===0?esc(dateLabel(win.start,true)):'')+'</th>'});
+  html+='</tr></thead><tbody>';
+  packs.forEach(pack=>{
+    const s24=packStats(pack,'snowfall',forecastStart,addHours(forecastStart,24),'sum');
+    const t24=packStats(pack,'temperature_2m',forecastStart,addHours(forecastStart,24),'avg');
+    const wind24=packStats(pack,'wind_speed_10m',forecastStart,addHours(forecastStart,24),'avg');
+    html+='<tr><td>'+pack.band.name+' · '+pack.band.alt.toLocaleString('es-ES')+'m<span class="heat-row-meta">'+fmt(s24.mid)+' cm/24h · '+fmt(t24.mid)+'°C · viento '+fmt(wind24.mid)+' km/h</span></td>';
+    windows.forEach(win=>{
+      const s=packStats(pack,'snowfall',win.start,win.stop,'sum');
+      html+='<td class="'+heatClass(s.mid)+'" title="'+esc(dateLabel(win.start,true))+': '+fmt(s.mid)+' cm (rango '+fmt(s.low)+'–'+fmt(s.high)+' cm)">'+(Number.isFinite(s.mid)?fmt(s.mid):'—')+'</td>';
+    });
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  $('heatmap').innerHTML=html;
+}
+function renderConditions(){
+  const pack=packs[selectedBand],end=addHours(forecastStart,24);
+  $('temp24').textContent=fmt(packStats(pack,'temperature_2m',forecastStart,end,'avg').mid)+' °C';
+  $('gust24').textContent=fmt(packStats(pack,'wind_gusts_10m',forecastStart,end,'max').mid)+' km/h';
+  $('vis24').textContent=fmt(packStats(pack,'visibility',forecastStart,end,'avg').mid/1000)+' km';
+}
+function selectBand(i){
+  selectedBand=i;
+  document.querySelectorAll('[data-band]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.band)===i)));
+  if(packs.length)renderChart();
+  else renderResortProfile();
+}
+async function selectResort(id){
+  if(!RESORTS[id])return;
+  currentId=id;selectedBand=1;packs=[];
+  document.querySelectorAll('[data-band]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.band)===1)));
+  renderResortProfile();
+  $('total72').textContent='— cm';$('total24').textContent='— cm';$('peakWindow').textContent='—';
+  $('consensusTotal').textContent='— cm';$('modelBars').innerHTML='<p class="note">Cargando modelos…</p>';
+  $('heatmap').innerHTML='<p class="note">Cargando previsión…</p>';
+  $('temp24').textContent='— °C';$('gust24').textContent='— km/h';$('vis24').textContent='— km';
+  await run();
+}
+async function run(){
+  const btn=$('run');btn.disabled=true;btn.textContent='Consultando…';
+  $('status').textContent='Consultando modelos para '+RESORTS[currentId].name+'…';
+  $('status').className='stamp loading';
+  try{
+    const resort=RESORTS[currentId];
+    packs=await Promise.all(resort.bands.map(getBand));
+    const totalModels=packs.reduce((n,p)=>n+p.models.length,0);
+    forecastStart=new Date();forecastStart.setMinutes(0,0,0);forecastStart.setHours(forecastStart.getHours()+1);
+    $('updated').textContent='Actualizado: '+new Intl.DateTimeFormat('es-ES',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Paris'}).format(new Date())+' · Open-Meteo';
+    const fallback=packs.some(p=>p.models.some(m=>m.id==='best_match'));
+    $('status').textContent=totalModels+' series recibidas · 3 cotas'+(fallback?' · alguna cota usa Best Match por falta de modelos específicos':'');
+    $('status').className='stamp';
+    renderChart();renderHeatmap();
+  }catch(e){
+    $('status').innerHTML='<span class="error">No se pudo completar la previsión: '+esc(e.message)+'</span>';
+    $('status').className='stamp';
+    console.error(e);
+  }finally{btn.disabled=false;btn.textContent='↻ Actualizar'}
+}
+document.querySelectorAll('[data-band]').forEach(btn=>btn.addEventListener('click',()=>selectBand(Number(btn.dataset.band))));
+$('resortSelect').addEventListener('change',e=>selectResort(e.target.value));
+$('run').addEventListener('click',run);
+$('share').addEventListener('click',async()=>{
+  if(!lastShareText){alert('Actualiza primero la previsión.');return}
+  if(navigator.share){try{await navigator.share({title:'Ski Forecast · '+RESORTS[currentId].name,text:lastShareText})}catch(e){}}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(lastShareText);alert('Resumen copiado.')}catch(e){alert('No se pudo copiar el resumen.')} }
+  else{alert(lastShareText)}
+});
+renderResortProfile();
+selectResort(currentId);
+</script>
+</body>
+</html>
