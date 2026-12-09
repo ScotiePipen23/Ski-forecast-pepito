@@ -98,7 +98,7 @@ The dashboard is responsive and has been tuned for Safari on modern iPhones (inc
 
 - Uses the iOS safe-area insets for notches, the Dynamic Island and bottom home indicator.
 - Keeps the resort selector and action buttons full-width and touch-friendly.
-- Renders the 72-hour snowfall chart at a phone-sized SVG viewBox so labels stay readable without forced horizontal scrolling.
+- Renders the 72-hour snowfall chart taller on phones, with 12 wider six-hour bars instead of squeezing all 24 desktop three-hour bars into a narrow screen. Desktop keeps the detailed three-hour view.
 - Replaces the wide desktop elevation table with compact 4-column, time-labelled heatmap cells on small screens.
 - Stacks source cards and keeps the model comparison and condition summaries compact.
 - Re-renders the snowfall chart when rotating between portrait and landscape breakpoints.
