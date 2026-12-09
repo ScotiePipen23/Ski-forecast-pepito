@@ -186,7 +186,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 <section class="section">
   <div class="section-head">
-    <div><h2>01 · Nieve en las próximas 72 horas</h2><p class="section-sub">Centímetros previstos por cada ventana de 3 horas.</p></div>
+    <div><h2>01 · Nieve en las próximas 72 horas</h2><p class="section-sub" id="chartPeriodDescription">Centímetros previstos por cada ventana de 3 horas.</p></div>
     <div class="tabs" role="group" aria-label="Seleccionar altitud">
       <button data-band="0" aria-pressed="false">Base</button>
       <button data-band="1" aria-pressed="true">Media</button>
@@ -452,41 +452,47 @@ function packStats(pack,key,start,end,mode){
   return {mid:median(values),low:values.length?Math.min(...values):NaN,high:values.length?Math.max(...values):NaN,values};
 }
 function renderChart(){
-  const pack=packs[selectedBand],end=addHours(forecastStart,72),windows=[];
-  for(let i=0;i<24;i++){const start=addHours(forecastStart,i*3),stop=addHours(start,3);windows.push({start,stop,...packStats(pack,'snowfall',start,stop,'sum')})}
+  const pack=packs[selectedBand],isPhone=window.matchMedia('(max-width: 720px)').matches;
+  const intervalHours=isPhone?6:3,windowCount=72/intervalHours,end=addHours(forecastStart,72),windows=[];
+  for(let i=0;i<windowCount;i++){const start=addHours(forecastStart,i*intervalHours),stop=addHours(start,intervalHours);windows.push({start,stop,...packStats(pack,'snowfall',start,stop,'sum')})}
   const total72=packStats(pack,'snowfall',forecastStart,end,'sum');
   const total24=packStats(pack,'snowfall',forecastStart,addHours(forecastStart,24),'sum');
   const peak=windows.reduce((best,w)=>w.mid>best.mid?w:best,windows[0]);
   $('chartBand').textContent=RESORTS[currentId].bands[selectedBand].name+' · '+RESORTS[currentId].bands[selectedBand].alt.toLocaleString('es-ES')+'m';
+  $('chartPeriodDescription').textContent=isPhone?'Nieve nueva por bloques de 6 horas · vista adaptada a móvil.':'Centímetros previstos por cada ventana de 3 horas.';
   $('total72').textContent=fmt(total72.mid)+' cm';
   $('total24').textContent=fmt(total24.mid)+' cm';
   $('peakWindow').textContent=Number.isFinite(peak.mid)&&peak.mid>0.05?dateLabel(peak.start)+' · '+fmt(peak.mid)+'cm':'Sin pico claro';
-  const isPhone=window.matchMedia('(max-width: 720px)').matches;
-  const w=isPhone?390:920,h=isPhone?235:270,left=isPhone?36:46,right=isPhone?8:16,top=18,bottom=isPhone?42:52,plotW=w-left-right,plotH=h-top-bottom,slot=plotW/windows.length;
+  const w=isPhone?390:920,h=isPhone?315:270,left=isPhone?38:46,right=isPhone?9:16,top=18,bottom=isPhone?54:52,plotW=w-left-right,plotH=h-top-bottom,slot=plotW/windows.length;
   const maxVal=Math.max(2,...windows.map(x=>Number.isFinite(x.high)?x.high:0));
   const axisMax=Math.ceil(maxVal*1.15*2)/2;
   let svg='';
   for(let j=0;j<=4;j++){
     const value=axisMax*j/4,y=top+plotH-(value/axisMax)*plotH;
     svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#2b4059" stroke-width="1"/>';
-    svg+='<text x="'+(left-9)+'" y="'+(y+4)+'" fill="#9fb1c5" font-size="11" text-anchor="end">'+fmt(value,1)+'</text>';
+    svg+='<text x="'+(left-8)+'" y="'+(y+4)+'" fill="#9fb1c5" font-size="'+(isPhone?12:11)+'" text-anchor="end">'+fmt(value,1)+'</text>';
   }
   windows.forEach((v,i)=>{
-    const x=left+i*slot+slot*.19,bw=slot*.62;
+    const x=left+i*slot+slot*(isPhone?.17:.19),bw=slot*(isPhone?.66:.62);
     const mid=Number.isFinite(v.mid)?v.mid:0,lo=Number.isFinite(v.low)?v.low:0,hi=Number.isFinite(v.high)?v.high:mid;
     const barH=(mid/axisMax)*plotH,y=top+plotH-barH;
     const highY=top+plotH-(hi/axisMax)*plotH,lowY=top+plotH-(lo/axisMax)*plotH,cx=x+bw/2;
-    svg+='<line x1="'+cx+'" y1="'+highY+'" x2="'+cx+'" y2="'+lowY+'" stroke="#e4f3ff" stroke-width="2"/>';
-    svg+='<line x1="'+(cx-4)+'" y1="'+highY+'" x2="'+(cx+4)+'" y2="'+highY+'" stroke="#e4f3ff" stroke-width="1.5"/>';
-    svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(1,barH)+'" rx="3" fill="#77c7ff" opacity=".9"><title>'+esc(dateLabel(v.start,true))+': '+fmt(mid)+' cm (rango '+fmt(lo)+'–'+fmt(hi)+' cm)</title></rect>';
-    if(i%(isPhone?4:4)===0)svg+='<text x="'+cx+'" y="'+(h-24)+'" fill="#b5c7d8" font-size="11" text-anchor="middle">'+esc(dateLabel(v.start))+'</text>';
+    svg+='<line x1="'+cx+'" y1="'+highY+'" x2="'+cx+'" y2="'+lowY+'" stroke="#e4f3ff" stroke-width="'+(isPhone?2.5:2)+'"/>';
+    svg+='<line x1="'+(cx-(isPhone?5:4))+'" y1="'+highY+'" x2="'+(cx+(isPhone?5:4))+'" y2="'+highY+'" stroke="#e4f3ff" stroke-width="1.5"/>';
+    svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(1,barH)+'" rx="'+(isPhone?4:3)+'" fill="#77c7ff" opacity=".92"><title>'+esc(dateLabel(v.start,true))+': '+fmt(mid)+' cm (rango '+fmt(lo)+'–'+fmt(hi)+' cm)</title></rect>';
+    const showLabel=isPhone||i%4===0;
+    if(showLabel){
+      const label=isPhone?new Intl.DateTimeFormat('es-ES',{hour:'2-digit',timeZone:'Europe/Paris'}).format(v.start):dateLabel(v.start);
+      svg+='<text x="'+cx+'" y="'+(h-24)+'" fill="#d0dfed" font-size="'+(isPhone?11:11)+'" text-anchor="middle">'+esc(label)+'</text>';
+    }
   });
-  svg+='<text x="12" y="13" fill="#9fb1c5" font-size="10">cm</text>';
+  svg+='<text x="12" y="13" fill="#9fb1c5" font-size="'+(isPhone?11:10)+'">cm</text>';
+  $('snowChart').setAttribute('viewBox','0 0 '+w+' '+h);
   $('snowChart').innerHTML=svg;
   const modelTotals=pack.models.map(m=>({name:modelName(m.id),value:modelMetric(m,'snowfall',forecastStart,end,'sum')}));
   renderAgreement(modelTotals,total72);
   renderConditions();
-  lastShareText='SKI FORECAST · '+RESORTS[currentId].name+'\n'+$('updated').textContent+'\nAltitud: '+RESORTS[currentId].bands[selectedBand].name+' '+RESORTS[currentId].bands[selectedBand].alt+'m\nNieve próximas 24h: '+fmt(total24.mid)+' cm\nNieve próximas 72h: '+fmt(total72.mid)+' cm\nPico: '+$('peakWindow').textContent+'\nFuentes meteorológicas: Open-Meteo; fuentes locales enlazadas en el dashboard.';
+  lastShareText='SKI FORECAST · '+RESORTS[currentId].name+'\\n'+$('updated').textContent+'\\nAltitud: '+RESORTS[currentId].bands[selectedBand].name+' '+RESORTS[currentId].bands[selectedBand].alt+'m\\nNieve próximas 24h: '+fmt(total24.mid)+' cm\\nNieve próximas 72h: '+fmt(total72.mid)+' cm\\nPico: '+$('peakWindow').textContent+'\\nFuentes meteorológicas: Open-Meteo; fuentes locales enlazadas en el dashboard.';
 }
 function renderAgreement(modelTotals,total){
   $('consensusTotal').textContent=fmt(total.mid)+' cm';
