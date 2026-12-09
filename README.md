@@ -1,0 +1,89 @@
+# Ski Forecast · Multi-resort Intelligence
+
+A simple, Spanish-language ski weather dashboard for seven resorts across the Pyrenees, Andorra and the French Alps.
+
+## Resorts
+
+- La Molina
+- Baqueira Beret
+- Grandvalira
+- Boí Taüll
+- Les 2 Alpes
+- Alpe d'Huez
+- Val Thorens
+
+## V1 dashboard
+
+Choose a resort from the dropdown. The application updates the location, three representative elevation bands and local reference links.
+
+1. **Snowfall timeline:** 3-hour snowfall bars over the next 72 hours, with base / middle / summit selection.
+2. **Elevation heatmap:** 6-hour snowfall windows at three representative elevations.
+3. **Model comparison:** individual snowfall totals for available Météo-France, ECMWF IFS and ICON feeds, plus a median and minimum-to-maximum spread.
+4. **Mountain conditions:** average temperature, maximum gust and average visibility over the next 24 hours.
+5. **Local source links:** resort-specific snow report, official weather, webcams and community reports.
+
+## Forecast data and local sources
+
+The live weather chart requests model forecasts from the [Open-Meteo Forecast API](https://open-meteo.com/en/docs) for each resort and elevation band. It attempts:
+- Météo-France Seamless
+- ECMWF IFS 0.25°
+- ICON Seamless
+
+Unavailable model feeds are skipped. If all selected model requests fail at one elevation, the app requests Open-Meteo Best Match for that point.
+
+For the Spanish Pyrenees and Andorra resorts (La Molina, Baqueira Beret, Grandvalira and Boí Taüll), the local reference links prioritise [Infonieve](https://www.infonieve.es/), including its resort snow reports and user observations. Grandvalira also links to the resort's own sector-by-sector weather page.
+
+For the French Alps resorts (Les 2 Alpes, Alpe d'Huez and Val Thorens), the local reference links prioritise the official resort weather / snow information, webcams and Snow-Forecast.
+
+**Important V1 limitation:** local pages are linked, not ingested. The live charts are generated from Open-Meteo model feeds; Infonieve and French resort pages are manual cross-check sources in this version. No third-party comments or snow-report data are scraped or republished. Automated use of Infonieve data would require a permitted structured feed/API and appropriate access rights.
+
+## Forecast interpretation
+
+- The central snowfall estimate is the median of the model feeds that successfully return data.
+- The displayed range is the minimum-to-maximum across those feeds; it is not an ensemble probability interval.
+- The median is not a validated weighted blend and model feeds are not necessarily statistically independent.
+- Snowfall, wind and visibility values are model forecasts, not measurements on the mountain.
+- The three elevation points per resort are representative bands, not piste-level microclimate forecasts.
+- The model set and coverage can vary by location. Météo-France may not return a result outside its supported domain; the app then uses the models available for that location.
+
+## Resort elevation bands
+
+The elevation values are representative base / middle / upper points for comparing forecast conditions. They are intentionally approximate, not a claim that every point corresponds to a lift station or exact summit:
+
+| Resort | Base | Middle | Upper |
+|---|---:|---:|---:|
+| La Molina | 1,667 m | 2,100 m | 2,537 m |
+| Baqueira Beret | 1,470 m | 2,030 m | 2,580 m |
+| Grandvalira | 1,710 m | 2,200 m | 2,640 m |
+| Boí Taüll | 2,040 m | 2,390 m | 2,751 m |
+| Les 2 Alpes | 1,650 m | 2,600 m | 3,500 m |
+| Alpe d'Huez | 1,860 m | 2,590 m | 3,330 m |
+| Val Thorens | 2,300 m | 2,700 m | 3,230 m |
+
+## Publish with GitHub Pages
+
+1. Open this repository → **Settings** → **Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**.
+4. Click **Save**. GitHub will display the published website URL in the Pages section.
+
+Expected URL: https://scotiepipen23.github.io/Ski-forecast-pepito/
+
+Commits to `main` automatically trigger deployment.
+
+## Local preview
+
+Run `python3 -m http.server 8080` from the repository folder and open http://localhost:8080.
+
+## Security
+
+- The repository and website are public by choice.
+- No API key, account credential or server secret is required in the frontend.
+- Do not commit passwords, tokens, private keys or personal information.
+- The app uses a public forecast API directly from the browser.
+
+## Safety and terms
+
+This is not an avalanche bulletin, lift-status feed, road report or guarantee of resort conditions. Check official avalanche bulletins, resort operations and local guidance before skiing.
+
+Open-Meteo attribution is required and free use is subject to its current terms and fair-use limits. Check the current [Open-Meteo terms](https://open-meteo.com/en/terms) before commercial use or high-volume requests.
