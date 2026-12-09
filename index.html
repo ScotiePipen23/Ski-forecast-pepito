@@ -580,7 +580,8 @@ async function run(){
   }finally{btn.disabled=false;btn.textContent='↻ Actualizar'}
 }
 document.querySelectorAll('[data-band]').forEach(btn=>btn.addEventListener('click',()=>selectBand(Number(btn.dataset.band))));
-$('resortSelect').addEventListener('change',e=>selectResort(e.target.value));\nwindow.matchMedia('(max-width: 720px)').addEventListener('change',()=>{if(packs.length){renderChart();renderHeatmap()}});
+$('resortSelect').addEventListener('change',e=>selectResort(e.target.value));
+window.matchMedia('(max-width: 720px)').addEventListener('change',()=>{if(packs.length){renderChart();renderHeatmap()}});
 $('run').addEventListener('click',run);
 $('share').addEventListener('click',async()=>{
   if(!lastShareText){alert('Actualiza primero la previsión.');return}
