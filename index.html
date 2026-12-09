@@ -149,7 +149,22 @@ h2{font-size:19px;margin:0}.section-sub{color:var(--muted);font-size:12px;margin
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2 id="localTitle">05 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
+  <div class="section-head"><div><h2>05 · Forecast cross-checks</h2><p class="section-sub">Dos fuentes externas disponibles para todas las estaciones.</p></div><span class="pill">TODAS LAS REGIONES</span></div>
+  <div class="card">
+    <div class="source-grid">
+      <a class="source-link" id="windyLink" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">
+        <strong>Windy · mapa de nieve ↗</strong><span>Mapa centrado en esta estación. Cambia entre modelos y capas dentro de Windy.</span>
+      </a>
+      <a class="source-link" id="snowForecastLink" href="https://www.snow-forecast.com/" target="_blank" rel="noopener noreferrer">
+        <strong id="snowForecastTitle">Snow-Forecast · forecast por altitud ↗</strong><span id="snowForecastDesc">Pronóstico de montaña por cotas.</span>
+      </a>
+    </div>
+    <p class="rider-note">Úsalas como contraste, no como votos independientes adicionales: Windy permite revisar distintos modelos meteorológicos; Snow-Forecast explica que parte de GFS y aplica su propio ajuste de temperatura y topografía por altitud. En Grandvalira, el enlace de Snow-Forecast corresponde al sector Pas de la Casa, no a todo el dominio.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2 id="localTitle">06 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
   <div class="card">
     <div class="source-grid" id="localSources"></div>
     <p class="rider-note" id="localNote">Los informes de usuarios son observaciones subjetivas. Revisa siempre la fecha del parte y el sector descrito. No se mezclan con la predicción meteorológica.</p>
@@ -169,6 +184,7 @@ const RESORTS={
  'la-molina':{
    name:'La Molina',region:'Pirineo catalán · España',profile:'Pirineos · Infonieve',
    profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
+   snowForecast:{title:'La Molina · 6-day forecast',url:'https://www.snow-forecast.com/resorts/La-Molina/6day/top',desc:'Forecast por elevación para La Molina.'},
    bands:[
     {name:'Base',alt:1667,lat:42.3370,lon:1.9415},
     {name:'Media',alt:2100,lat:42.3370,lon:1.9415},
@@ -184,6 +200,7 @@ const RESORTS={
  'baqueira-beret':{
    name:'Baqueira Beret',region:'Val d’Aran · España',profile:'Pirineos · Infonieve',
    profileDesc:'Parte local de nieve, sectores, webcams y comentarios de usuarios.',
+   snowForecast:{title:'Baqueira/Beret · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Baqueira-Beret/6day/top',desc:'Forecast por elevación para Baqueira/Beret.'},
    bands:[
     {name:'Base',alt:1470,lat:42.69685,lon:0.93410},
     {name:'Media',alt:2030,lat:42.68454,lon:0.96278},
@@ -199,6 +216,7 @@ const RESORTS={
  'grandvalira':{
    name:'Grandvalira',region:'Andorra · Pirineos',profile:'Andorra · Infonieve + Grandvalira',
    profileDesc:'Parte local Infonieve y previsión oficial de Grandvalira por sectores.',
+   snowForecast:{title:'Grandvalira · Pas de la Casa (sector)',url:'https://www.snow-forecast.com/resorts/Pas-de-la-Casa/6day/top',desc:'Página de Pas de la Casa; representa un sector, no todo el dominio Grandvalira.'},
    bands:[
     {name:'Base',alt:1710,lat:42.5425,lon:1.7330},
     {name:'Media',alt:2200,lat:42.5425,lon:1.7330},
@@ -214,6 +232,7 @@ const RESORTS={
  'boi-taull':{
    name:'Boí Taüll',region:'Alta Ribagorça · España',profile:'Pirineos · Infonieve',
    profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
+   snowForecast:{title:'Boi Taull · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Boi-Taull/6day/top',desc:'Forecast por elevación para Boí Taüll.'},
    bands:[
     {name:'Base',alt:2040,lat:42.47789,lon:0.86818},
     {name:'Media',alt:2390,lat:42.47789,lon:0.86818},
@@ -229,46 +248,46 @@ const RESORTS={
  'les-2-alpes':{
    name:'Les 2 Alpes',region:'Isère · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
    profileDesc:'Parte meteorológico oficial, estado del dominio y previsión Snow-Forecast.',
+   snowForecast:{title:'Les Deux Alpes · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Les-Deux-Alpes/6day/top',desc:'Forecast por elevación para Les 2 Alpes.'},
    bands:[
     {name:'Base',alt:1650,lat:45.0077,lon:6.1256},
     {name:'Media',alt:2600,lat:45.0077,lon:6.1256},
     {name:'Cima',alt:3500,lat:45.0077,lon:6.1256}
    ],
-   sourceNote:'Para Les 2 Alpes mantenemos el mismo perfil de fuentes que la aplicación específica: información oficial de la estación, webcams y Snow-Forecast como contraste externo.',
+   sourceNote:'Para Les 2 Alpes usamos el parte meteorológico y las webcams oficiales. Windy y Snow-Forecast aparecen en el panel común de contraste para todas las estaciones.',
    links:[
     {title:'Les 2 Alpes · meteo oficial',desc:'Boletín meteorológico de la estación.',url:'https://www.les2alpes.com/hiver/live/meteo/'},
     {title:'Les 2 Alpes · webcams y pistas',desc:'Webcams y estado en directo.',url:'https://www.les2alpes.com/hiver/live/'},
-    {title:'Snow-Forecast · Les 2 Alpes',desc:'Pronóstico por altura.',url:'https://www.snow-forecast.com/resorts/Les-Deux-Alpes/6day/top'}
    ]
  },
  'alpe-dhuez':{
    name:'Alpe d’Huez',region:'Oisans · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
    profileDesc:'Meteo oficial, webcams del dominio y previsión Snow-Forecast.',
+   snowForecast:{title:'Alpe d’Huez · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Alpe-d-Huez/6day/top',desc:'Forecast por elevación para Alpe d’Huez.'},
    bands:[
     {name:'Base',alt:1860,lat:45.0910,lon:6.0680},
     {name:'Media',alt:2590,lat:45.0910,lon:6.0680},
     {name:'Cima',alt:3330,lat:45.0910,lon:6.0680}
    ],
-   sourceNote:'Las cotas representan la estación, una referencia de media montaña y Pic Blanc. El dominio incluye sectores y pueblos conectados; las condiciones pueden variar entre laderas.',
+   sourceNote:'Las cotas representan la estación, una referencia de media montaña y Pic Blanc. El dominio incluye sectores y pueblos conectados; las condiciones pueden variar entre laderas. Windy y Snow-Forecast están disponibles en el panel común de contraste.',
    links:[
     {title:'Alpe d’Huez · meteo oficial',desc:'Parte météo por sectores y altitud.',url:'https://www.alpedhuez.com/en/weather/'},
     {title:'Alpe d’Huez · webcams',desc:'Cámaras del dominio y condiciones visuales.',url:'https://www.alpedhuez.com/en/webcams'},
-    {title:'Snow-Forecast · Alpe d’Huez',desc:'Pronóstico por altura.',url:'https://www.snow-forecast.com/resorts/Alpe-d-Huez/6day/top'}
    ]
  },
  'val-thorens':{
    name:'Val Thorens',region:'Savoie · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
    profileDesc:'Meteo oficial, snow info, webcams y previsión Snow-Forecast.',
+   snowForecast:{title:'Val Thorens · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Val-Thorens/6day/top',desc:'Forecast por elevación para Val Thorens.'},
    bands:[
     {name:'Base',alt:2300,lat:45.2970,lon:6.5810},
     {name:'Media',alt:2700,lat:45.2970,lon:6.5810},
     {name:'Cima',alt:3230,lat:45.2970,lon:6.5810}
    ],
-   sourceNote:'Las cotas representan resort, media montaña y el punto alto de Cime Caron / zona superior. Revisa también la información sectorial de Val Thorens–Orelle.',
+   sourceNote:'Las cotas representan resort, media montaña y el punto alto de Cime Caron / zona superior. Revisa también la información sectorial de Val Thorens–Orelle. Windy y Snow-Forecast están disponibles en el panel común de contraste.',
    links:[
     {title:'Val Thorens · meteo oficial',desc:'Previsión y condiciones de nieve.',url:'https://www.valthorens.com/en/meteo/'},
     {title:'Val Thorens · snow info',desc:'Pistas, remontes y estado de nieve.',url:'https://www.valthorens.com/en/infos-neige/'},
-    {title:'Snow-Forecast · Val Thorens',desc:'Pronóstico por altura y webcams.',url:'https://www.snow-forecast.com/resorts/Val-Thorens/6day/top'}
    ]
  }
 };
@@ -283,8 +302,13 @@ function renderResortProfile(){
   const resort=RESORTS[currentId];
   $('regionPill').textContent=resort.profile;
   $('profileDesc').textContent=resort.profileDesc;
-  $('localTitle').textContent='05 · Fuentes locales · '+resort.name;
+  $('localTitle').textContent='06 · Fuentes locales · '+resort.name;
   $('localSubtitle').textContent=resort.region+' · parte de nieve, comentarios y webcams.';
+  const windyPoint=resort.bands[1];
+  $('windyLink').href='https://www.windy.com/?snow,'+windyPoint.lat.toFixed(2)+','+windyPoint.lon.toFixed(2)+',9';
+  $('snowForecastLink').href=resort.snowForecast.url;
+  $('snowForecastTitle').textContent='Snow-Forecast · '+resort.snowForecast.title+' ↗';
+  $('snowForecastDesc').textContent=resort.snowForecast.desc;
   $('localPill').textContent=currentId==='grandvalira'?'ANDORRA':(currentId==='les-2-alpes'||currentId==='alpe-dhuez'||currentId==='val-thorens'?'ALPES · FRANCIA':'PIRINEOS');
   $('localSources').innerHTML=resort.links.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
   $('localNote').textContent=resort.sourceNote+' Las fuentes externas se abren en su página original; esta V1 no descarga ni republica partes o comentarios.';
