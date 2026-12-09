@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
 <meta name="description" content="Previsión de nieve multiestación para Pirineos y Alpes.">
 <title>Ski Forecast · Multi-resort Intelligence</title>
@@ -63,6 +63,96 @@ h2{font-size:19px;margin:0}.section-sub{color:var(--muted);font-size:12px;margin
 .footer{margin-top:25px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .error{color:var(--red)}.loading{color:var(--blue)}
 @media(max-width:720px){.wrap{padding:12px 12px 34px}.hero{padding:18px}.conditions{grid-template-columns:1fr}.source-grid{grid-template-columns:1fr}.conf-layout{grid-template-columns:1fr;gap:8px}.section-head{align-items:start;flex-direction:column}.chart-summary{gap:12px}.chart-summary strong{font-size:24px}.actions{width:100%}.actions button{flex:1}}
+
+/* Phone-first refinements, especially Safari on iPhone 15 and later */
+html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;touch-action:pan-y}
+.wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+select,button{font-size:16px;min-height:44px}
+select{width:100%;-webkit-appearance:none;appearance:none}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.card,.hero{min-width:0}
+.chart-scroll{overflow-x:hidden}
+#snowChart{width:100%;min-width:0;height:auto;display:block;overflow:visible}
+.heat-desktop{display:block}
+.heat-mobile{display:none}
+@media(max-width:720px){
+  .wrap{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .hero{padding:17px 15px;border-radius:18px}
+  .eyebrow{font-size:9px;letter-spacing:.12em}
+  h1{font-size:clamp(27px,8vw,35px);margin:7px 0}
+  .sub{font-size:14px;line-height:1.4}
+  .select-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:14px}
+  .select-wrap{width:100%;min-width:0}
+  label{font-size:10px}
+  select{font-size:16px;padding:12px 40px 12px 12px;min-height:48px}
+  .actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .actions button{width:100%;min-height:46px;padding:10px 8px;white-space:nowrap}
+  .profile{gap:6px;margin-top:10px}
+  .profile-desc{font-size:10px;line-height:1.35}
+  .stamp{font-size:11px;line-height:1.35}
+  .section{margin-top:19px}
+  .section-head{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:9px}
+  h2{font-size:17px;line-height:1.25}
+  .section-sub{font-size:11px;line-height:1.35}
+  .card{padding:12px;border-radius:14px}
+  .chart-head{align-items:flex-start;flex-direction:column;gap:5px}
+  .chart-head .note{font-size:10px}
+  .tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tabs button{min-height:40px;padding:7px 5px;font-size:13px}
+  .chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 4px}
+  .chart-summary>div{min-width:0}
+  .chart-summary strong{display:block;font-size:clamp(17px,5vw,22px);line-height:1.15;white-space:nowrap}
+  .chart-summary span{display:block;font-size:10px;line-height:1.25;margin-top:4px}
+  .chart-scroll{margin:8px -3px 0}
+  #snowChart{width:100%;min-width:0}
+  .legend{font-size:10px;gap:10px}
+  .note{font-size:10px;line-height:1.4}
+  .heat-desktop{display:none}
+  .heat-mobile{display:grid;gap:10px}
+  .heat-mobile-band{background:#192b40;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .heat-mobile-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .heat-mobile-title{font-size:12px;font-weight:800}
+  .heat-mobile-summary{font-size:10px;color:var(--muted);text-align:right}
+  .heat-mobile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .heat-mobile-cell{min-width:0;padding:7px 2px 6px;border-radius:7px;text-align:center}
+  .heat-mobile-time{display:block;font-size:9px;line-height:1.2;font-weight:650;opacity:.85}
+  .heat-mobile-value{display:block;font-size:13px;line-height:1.25;font-weight:850;margin-top:3px}
+  .heat-legend{font-size:9px;gap:8px}
+  .conf-layout{grid-template-columns:1fr;gap:10px}
+  .conf-number{font-size:27px}
+  .model-row{grid-template-columns:92px minmax(0,1fr) 54px;gap:6px;font-size:11px}
+  .model-name{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .model-value{font-size:10px}
+  .conditions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .condition{padding:9px 7px;border-radius:11px}
+  .condition span{font-size:9px;line-height:1.25;display:block;min-height:24px}
+  .condition strong{font-size:16px;line-height:1.25;margin-top:4px;white-space:nowrap}
+  .source-grid{grid-template-columns:1fr;gap:7px}
+  .source-link{padding:11px;border-radius:11px}
+  .source-link strong{font-size:13px}
+  .source-link span{font-size:10px;line-height:1.35}
+  .rider-note{font-size:10px;line-height:1.4}
+  .footer{font-size:10px;line-height:1.45;margin-top:20px}
+}
+@media(max-width:380px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .hero{padding:15px 12px}
+  .chart-summary strong{font-size:16px}
+  .chart-summary span{font-size:9px}
+  .conditions{grid-template-columns:1fr}
+  .condition{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .condition span{min-height:0}
+  .condition strong{margin:0}
+  .heat-mobile-grid{gap:4px}
+  .heat-mobile-cell{padding-left:1px;padding-right:1px}
+  .heat-mobile-time{font-size:8px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .wrap{max-width:1000px}
+  .hero{padding:12px 16px}
+  h1{font-size:28px}
+}
 </style>
 </head>
 <body>
@@ -371,7 +461,7 @@ function renderChart(){
   $('total72').textContent=fmt(total72.mid)+' cm';
   $('total24').textContent=fmt(total24.mid)+' cm';
   $('peakWindow').textContent=Number.isFinite(peak.mid)&&peak.mid>0.05?dateLabel(peak.start)+' · '+fmt(peak.mid)+'cm':'Sin pico claro';
-  const w=920,h=270,left=46,right=16,top=18,bottom=52,plotW=w-left-right,plotH=h-top-bottom,slot=plotW/windows.length;
+  const isPhone=window.matchMedia('(max-width: 720px)').matches;\n  const w=isPhone?390:920,h=isPhone?235:270,left=isPhone?36:46,right=isPhone?8:16,top:18,bottom=isPhone?42:52,plotW=w-left-right,plotH=h-top-bottom,slot=plotW/windows.length;
   const maxVal=Math.max(2,...windows.map(x=>Number.isFinite(x.high)?x.high:0));
   const axisMax=Math.ceil(maxVal*1.15*2)/2;
   let svg='';
@@ -388,7 +478,7 @@ function renderChart(){
     svg+='<line x1="'+cx+'" y1="'+highY+'" x2="'+cx+'" y2="'+lowY+'" stroke="#e4f3ff" stroke-width="2"/>';
     svg+='<line x1="'+(cx-4)+'" y1="'+highY+'" x2="'+(cx+4)+'" y2="'+highY+'" stroke="#e4f3ff" stroke-width="1.5"/>';
     svg+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(1,barH)+'" rx="3" fill="#77c7ff" opacity=".9"><title>'+esc(dateLabel(v.start,true))+': '+fmt(mid)+' cm (rango '+fmt(lo)+'–'+fmt(hi)+' cm)</title></rect>';
-    if(i%4===0)svg+='<text x="'+cx+'" y="'+(h-24)+'" fill="#b5c7d8" font-size="11" text-anchor="middle">'+esc(dateLabel(v.start))+'</text>';
+    if(i%(isPhone?4:4)===0)svg+='<text x="'+cx+'" y="'+(h-24)+'" fill="#b5c7d8" font-size="11" text-anchor="middle">'+esc(dateLabel(v.start))+'</text>';
   });
   svg+='<text x="12" y="13" fill="#9fb1c5" font-size="10">cm</text>';
   $('snowChart').innerHTML=svg;
@@ -420,22 +510,30 @@ function heatClass(value){if(!Number.isFinite(value)||value<.05)return 's0';if(v
 function renderHeatmap(){
   const windows=[];
   for(let i=0;i<12;i++){const start=addHours(forecastStart,i*6);windows.push({start,stop:addHours(start,6)})}
-  let html='<table class="heat-table"><thead><tr><th>Altitud</th>';
-  windows.forEach((win,i)=>{html+='<th>'+(i%2===0?esc(dateLabel(win.start,true)):'')+'</th>'});
-  html+='</tr></thead><tbody>';
+  let desktop='<div class="heat-desktop"><table class="heat-table"><thead><tr><th>Altitud</th>';
+  windows.forEach((win,i)=>{desktop+='<th>'+(i%2===0?esc(dateLabel(win.start,true)):'')+'</th>'});
+  desktop+='</tr></thead><tbody>';
+  let mobile='<div class="heat-mobile">';
   packs.forEach(pack=>{
     const s24=packStats(pack,'snowfall',forecastStart,addHours(forecastStart,24),'sum');
     const t24=packStats(pack,'temperature_2m',forecastStart,addHours(forecastStart,24),'avg');
     const wind24=packStats(pack,'wind_speed_10m',forecastStart,addHours(forecastStart,24),'avg');
-    html+='<tr><td>'+pack.band.name+' · '+pack.band.alt.toLocaleString('es-ES')+'m<span class="heat-row-meta">'+fmt(s24.mid)+' cm/24h · '+fmt(t24.mid)+'°C · viento '+fmt(wind24.mid)+' km/h</span></td>';
+    desktop+='<tr><td>'+pack.band.name+' · '+pack.band.alt.toLocaleString('es-ES')+'m<span class="heat-row-meta">'+fmt(s24.mid)+' cm/24h · '+fmt(t24.mid)+'°C · viento '+fmt(wind24.mid)+' km/h</span></td>';
+    mobile+='<div class="heat-mobile-band"><div class="heat-mobile-head"><span class="heat-mobile-title">'+pack.band.name+' · '+pack.band.alt.toLocaleString('es-ES')+'m</span><span class="heat-mobile-summary">'+fmt(s24.mid)+' cm / 24h · '+fmt(t24.mid)+'°C</span></div><div class="heat-mobile-grid">';
     windows.forEach(win=>{
       const s=packStats(pack,'snowfall',win.start,win.stop,'sum');
-      html+='<td class="'+heatClass(s.mid)+'" title="'+esc(dateLabel(win.start,true))+': '+fmt(s.mid)+' cm (rango '+fmt(s.low)+'–'+fmt(s.high)+' cm)">'+(Number.isFinite(s.mid)?fmt(s.mid):'—')+'</td>';
+      const value=Number.isFinite(s.mid)?fmt(s.mid):'—';
+      const label=new Intl.DateTimeFormat('es-ES',{weekday:'short',hour:'2-digit',timeZone:'Europe/Paris'}).format(win.start).replace(',','');
+      const title=dateLabel(win.start,true)+': '+fmt(s.mid)+' cm (rango '+fmt(s.low)+'–'+fmt(s.high)+' cm)';
+      desktop+='<td class="'+heatClass(s.mid)+'" title="'+esc(title)+'">'+value+'</td>';
+      mobile+='<div class="heat-mobile-cell '+heatClass(s.mid)+'" title="'+esc(title)+'"><span class="heat-mobile-time">'+esc(label)+'</span><strong class="heat-mobile-value">'+value+'</strong></div>';
     });
-    html+='</tr>';
+    desktop+='</tr>';
+    mobile+='</div></div>';
   });
-  html+='</tbody></table>';
-  $('heatmap').innerHTML=html;
+  desktop+='</tbody></table></div>';
+  mobile+='</div>';
+  $('heatmap').innerHTML=desktop+mobile;
 }
 function renderConditions(){
   const pack=packs[selectedBand],end=addHours(forecastStart,24);
@@ -481,7 +579,7 @@ async function run(){
   }finally{btn.disabled=false;btn.textContent='↻ Actualizar'}
 }
 document.querySelectorAll('[data-band]').forEach(btn=>btn.addEventListener('click',()=>selectBand(Number(btn.dataset.band))));
-$('resortSelect').addEventListener('change',e=>selectResort(e.target.value));
+$('resortSelect').addEventListener('change',e=>selectResort(e.target.value));\nwindow.matchMedia('(max-width: 720px)').addEventListener('change',()=>{if(packs.length){renderChart();renderHeatmap()}});
 $('run').addEventListener('click',run);
 $('share').addEventListener('click',async()=>{
   if(!lastShareText){alert('Actualiza primero la previsión.');return}
