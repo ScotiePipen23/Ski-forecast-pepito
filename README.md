@@ -16,11 +16,12 @@ A simple, Spanish-language ski weather dashboard for seven resorts across the Py
 
 Choose a resort from the dropdown. The application updates the location, three representative elevation bands and local reference links.
 
-1. **Snowfall timeline:** 3-hour snowfall bars over the next 72 hours, with base / middle / summit selection.
-2. **Elevation heatmap:** 6-hour snowfall windows at three representative elevations.
-3. **Model comparison:** individual snowfall totals for available Météo-France, ECMWF IFS and ICON feeds, plus a median and minimum-to-maximum spread.
-4. **Mountain conditions:** average temperature, maximum gust and average visibility over the next 24 hours.
-5. **Local source links:** resort-specific snow report, official weather, webcams and community reports.
+1. **Next-day detail:** four explicit 6-hour windows over the next 24 hours, including snowfall, temperature, precipitation probability, wind direction/speed, gusts, freezing level, humidity and a weather-code summary.
+2. **72-hour timeline:** six fixed 6-hour snowfall bars, with base / middle / summit selection.
+3. **Elevation heatmap:** 6-hour snowfall windows at three representative elevations.
+4. **Model comparison:** individual snowfall totals for available Météo-France, ECMWF IFS and ICON feeds, plus a median and minimum-to-maximum spread.
+5. **Mountain conditions:** average temperature, maximum gust and average visibility over the next 24 hours.
+6. **Local source links:** resort-specific snow report, official weather, webcams and community reports.
 
 ## Forecast data and local sources
 
@@ -31,9 +32,11 @@ The live weather chart requests model forecasts from the [Open-Meteo Forecast AP
 
 Unavailable model feeds are skipped. If all selected model requests fail at one elevation, the app requests Open-Meteo Best Match for that point.
 
-For the Spanish Pyrenees and Andorra resorts (La Molina, Baqueira Beret, Grandvalira and Boí Taüll), the local reference links prioritise [Infonieve](https://www.infonieve.es/), including its resort snow reports and user observations. Grandvalira also links to the resort's own sector-by-sector weather page.
+For the Spanish Pyrenees and Andorra resorts (La Molina, Baqueira Beret, Grandvalira and Boí Taüll), the local reference links now add the most relevant regional sources: [Meteocat](https://www.meteocat.com/) for La Molina/Catalonia, MeteoAran and the [Lauegi Val d’Aran bulletin](https://lauegi.conselharan.org/) for Baqueira, and [Meteo.ad](https://www.meteo.ad/) for Grandvalira/Andorra. [Infonieve](https://www.infonieve.es/) remains the practical cross-check for resort status, snow depth, webcams and user reports.
 
-For the French Alps resorts (Les 2 Alpes, Alpe d'Huez and Val Thorens), the local reference links prioritise the official resort weather / snow information, webcams and Snow-Forecast.
+For the French Alps resorts (Les 2 Alpes, Alpe d'Huez and Val Thorens), the local reference links prioritise the official resort weather / snow information, webcams, [Météo-France's Alpes du Nord mountain forecasts](https://meteofrance.com/alpes-du-nord), [Skipass Météo](https://www.skipass.com/meteo/) for human interpretation, and [Bergfex](https://www.bergfex.com/) for quick snow maps and elevation views.
+
+For a broader Alps cross-check strategy, use the national mountain-weather services where the resort is located: Météo-France for the French Alps and Pyrenees, MeteoSwiss for Switzerland, GeoSphere Austria / Alpenverein Bergwetter for Austria, and Meteomont for the Italian Alps. Windy remains useful for comparing ECMWF, GFS and other model runs, while [Meteoblue MultiModel](https://www.meteoblue.com/weather-maps) is now linked directly in the dashboard for side-by-side ECMWF, ICON, GFS and AROME comparison. These are review sources rather than automatically blended inputs; a resort website or national service may include local observations, warnings or forecaster interpretation that a numerical API cannot reproduce.
 
 **Important V1 limitation:** local pages are linked, not ingested. The live charts are generated from Open-Meteo model feeds; Infonieve and French resort pages are manual cross-check sources in this version. No third-party comments or snow-report data are scraped or republished. Automated use of Infonieve data would require a permitted structured feed/API and appropriate access rights.
 
@@ -98,7 +101,7 @@ The dashboard is responsive and has been tuned for Safari on modern iPhones (inc
 
 - Uses the iOS safe-area insets for notches, the Dynamic Island and bottom home indicator.
 - Keeps the resort selector and action buttons full-width and touch-friendly.
-- Renders the 72-hour snowfall chart taller on phones, with 12 wider six-hour bars instead of squeezing all 24 desktop three-hour bars into a narrow screen. Desktop keeps the detailed three-hour view.
+- Shows the next 24 hours first as four 6-hour windows with detailed mountain-weather metrics, followed by a 72-hour chart with 12 six-hour bars.
 - Replaces the wide desktop elevation table with compact 4-column, time-labelled heatmap cells on small screens.
 - Stacks source cards and keeps the model comparison and condition summaries compact.
 - Re-renders the snowfall chart when rotating between portrait and landscape breakpoints.

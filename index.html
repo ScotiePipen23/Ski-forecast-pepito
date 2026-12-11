@@ -74,6 +74,13 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .card,.hero{min-width:0}
 .chart-scroll{overflow-x:hidden}
 #snowChart{width:100%;min-width:0;height:auto;display:block;overflow:visible}
+.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.day-slot{background:#192b40;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.day-slot h3{margin:0 0 8px;font-size:12px;color:#d9ebfa;text-transform:capitalize}
+.day-slot strong{display:block;font-size:21px;color:#edf4fb;margin-bottom:8px}
+.day-slot dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:0;font-size:11px}
+.day-slot dt{color:var(--muted)}.day-slot dd{margin:0;text-align:right;color:#e3f2ff;font-weight:700}
+.day-note{margin-top:10px}
 .heat-desktop{display:block}
 .heat-mobile{display:none}
 @media(max-width:720px){
@@ -104,6 +111,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .chart-summary>div{min-width:0}
   .chart-summary strong{display:block;font-size:clamp(17px,5vw,22px);line-height:1.15;white-space:nowrap}
   .chart-summary span{display:block;font-size:10px;line-height:1.25;margin-top:4px}
+  .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .day-slot{padding:10px}
   .chart-scroll{margin:8px -3px 0;min-height:260px}
   #snowChart{width:100%;min-width:0;height:auto;min-height:260px}
   .legend{font-size:10px;gap:10px}
@@ -186,12 +195,23 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 <section class="section">
   <div class="section-head">
-    <div><h2>01 · Nieve en las próximas 72 horas</h2><p class="section-sub" id="chartPeriodDescription">Centímetros previstos por cada ventana de 3 horas.</p></div>
+    <div><h2>01 · Próximas 24 horas</h2><p class="section-sub">Cuatro ventanas fijas de 6 horas con más detalle meteorológico.</p></div>
     <div class="tabs" role="group" aria-label="Seleccionar altitud">
       <button data-band="0" aria-pressed="false">Base</button>
       <button data-band="1" aria-pressed="true">Media</button>
       <button data-band="2" aria-pressed="false">Cima</button>
     </div>
+  </div>
+  <div class="card">
+    <div class="chart-head"><div class="alt-label" id="dayBand">Cota media</div><span class="note" style="margin:0">Mediana de modelos disponibles</span></div>
+    <div class="day-grid" id="nextDayGrid"><p class="note">Esperando datos.</p></div>
+    <p class="note day-note">Cada bloque resume nieve nueva, temperatura, precipitación, viento, cota de 0 °C y humedad. Es una orientación de modelo, no una medición en pista.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div><h2>02 · Nieve en las próximas 72 horas</h2><p class="section-sub" id="chartPeriodDescription">Centímetros previstos por cada ventana fija de 6 horas.</p></div>
   </div>
   <div class="card">
     <div class="chart-head"><div class="alt-label" id="chartBand">Cota media</div><span class="note" style="margin:0">Mediana de modelos disponibles</span></div>
@@ -200,14 +220,14 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
       <div><strong id="total24">— cm</strong><span> próximas 24h</span></div>
       <div><strong id="peakWindow">—</strong><span> ventana más intensa</span></div>
     </div>
-    <div class="chart-scroll"><svg id="snowChart" viewBox="0 0 920 270" role="img" aria-label="Previsión de nieve por ventanas de tres horas"></svg></div>
+    <div class="chart-scroll"><svg id="snowChart" viewBox="0 0 920 270" role="img" aria-label="Previsión de nieve por ventanas de seis horas"></svg></div>
     <div class="legend"><span class="key"><i class="swatch"></i>Mediana prevista</span><span class="key"><i class="whisker"></i>Rango entre modelos</span></div>
     <p class="note">Nieve nueva por intervalo, no profundidad total en pista. Las cifras pueden variar entre actualizaciones.</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2>02 · ¿Dónde nevará?</h2><p class="section-sub">Nieve prevista cada 6 horas según altitud.</p></div></div>
+  <div class="section-head"><div><h2>03 · ¿Dónde nevará?</h2><p class="section-sub">Nieve prevista cada 6 horas según altitud.</p></div></div>
   <div class="card">
     <div class="heat-wrap" id="heatmap"><p class="note">Esperando datos.</p></div>
     <div class="heat-legend">
@@ -217,7 +237,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2>03 · Acuerdo entre modelos</h2><p class="section-sub">Comparación de la nieve total prevista en 72h para la altitud seleccionada.</p></div></div>
+  <div class="section-head"><div><h2>04 · Acuerdo entre modelos</h2><p class="section-sub">Comparación de la nieve total prevista en 72h para la altitud seleccionada.</p></div></div>
   <div class="card conf-layout">
     <div>
       <div class="alt-label">Previsión central · P50</div>
@@ -230,7 +250,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2>04 · Condiciones de montaña</h2><p class="section-sub">Lectura rápida para la cota seleccionada.</p></div></div>
+  <div class="section-head"><div><h2>05 · Condiciones de montaña</h2><p class="section-sub">Lectura rápida para la cota seleccionada.</p></div></div>
   <div class="conditions">
     <div class="condition"><span>Temperatura media · próximas 24h</span><strong id="temp24">— °C</strong></div>
     <div class="condition"><span>Racha máxima · próximas 24h</span><strong id="gust24">— km/h</strong></div>
@@ -239,7 +259,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2>05 · Forecast cross-checks</h2><p class="section-sub">Dos fuentes externas disponibles para todas las estaciones.</p></div><span class="pill">TODAS LAS REGIONES</span></div>
+  <div class="section-head"><div><h2>06 · Forecast cross-checks</h2><p class="section-sub">Fuentes externas y regionales para contrastar la previsión.</p></div><span class="pill">TODAS LAS REGIONES</span></div>
   <div class="card">
     <div class="source-grid">
       <a class="source-link" id="windyLink" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">
@@ -248,13 +268,16 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
       <a class="source-link" id="snowForecastLink" href="https://www.snow-forecast.com/" target="_blank" rel="noopener noreferrer">
         <strong id="snowForecastTitle">Snow-Forecast · forecast por altitud ↗</strong><span id="snowForecastDesc">Pronóstico de montaña por cotas.</span>
       </a>
+      <a class="source-link" id="meteoblueLink" href="https://www.meteoblue.com/weather-maps" target="_blank" rel="noopener noreferrer">
+        <strong>Meteoblue · MultiModel ↗</strong><span>Contrasta ECMWF, ICON, GFS y AROME en un meteograma multimodelo.</span>
+      </a>
     </div>
     <p class="rider-note">Úsalas como contraste, no como votos independientes adicionales: Windy permite revisar distintos modelos meteorológicos; Snow-Forecast explica que parte de GFS y aplica su propio ajuste de temperatura y topografía por altitud. En Grandvalira, el enlace de Snow-Forecast corresponde al sector Pas de la Casa, no a todo el dominio.</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2 id="localTitle">06 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
+  <div class="section-head"><div><h2 id="localTitle">07 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
   <div class="card">
     <div class="source-grid" id="localSources"></div>
     <p class="rider-note" id="localNote">Los informes de usuarios son observaciones subjetivas. Revisa siempre la fecha del parte y el sector descrito. No se mezclan con la predicción meteorológica.</p>
@@ -280,11 +303,12 @@ const RESORTS={
     {name:'Media',alt:2100,lat:42.3370,lon:1.9415},
     {name:'Cima',alt:2537,lat:42.3370,lon:1.9415}
    ],
-   sourceNote:'Infonieve muestra parte de nieve, espesores, calidad, pistas/remontes y un apartado de valoraciones de usuarios. En V1 abrimos esas páginas directamente; no importamos sus comentarios.',
+   sourceNote:'Para La Molina, Meteocat aporta el contexto meteorológico regional de Cataluña; Infonieve sirve para contrastar nieve, aperturas, webcams y observaciones. En V1 abrimos esas páginas directamente; no importamos sus comentarios.',
    links:[
     {title:'Infonieve · parte de nieve',desc:'Espesores, calidad y pistas abiertas.',url:'https://www.infonieve.es/estacion-esqui/la-molina/parte-de-nieve/'},
     {title:'Infonieve · partes de usuarios',desc:'Comentarios de esquiadores.',url:'https://www.infonieve.es/estacion-esqui/la-molina/partes-usuarios/'},
     {title:'La Molina · web oficial',desc:'Información de la estación y webcams.',url:'https://www.lamolina.cat/'}
+    ,{title:'Meteocat · Cataluña',desc:'Predicción y modelos meteorológicos regionales.',url:'https://www.meteocat.com/'}
    ]
  },
  'baqueira-beret':{
@@ -296,11 +320,13 @@ const RESORTS={
     {name:'Media',alt:2030,lat:42.68454,lon:0.96278},
     {name:'Cima',alt:2580,lat:42.70939,lon:0.99597}
    ],
-   sourceNote:'Los puntos de cota siguen referencias aproximadas de la zona Baqueira–Solei–Baciver. Infonieve es la referencia local de parte y comentarios; el pronóstico gráfico procede de modelos meteorológicos.',
+   sourceNote:'Los puntos de cota siguen referencias aproximadas de la zona Baqueira–Solei–Baciver. MeteoAran aporta contexto local del Val d’Aran y Lauegi el seguimiento nivológico/avalanchas; Infonieve sirve para el parte y comentarios.',
    links:[
     {title:'Infonieve · parte de nieve',desc:'Espesores, calidad y sectores abiertos.',url:'https://www.infonieve.es/estacion-esqui/baqueira-beret/parte-de-nieve/'},
     {title:'Infonieve · partes de usuarios',desc:'Comentarios de esquiadores.',url:'https://www.infonieve.es/estacion-esqui/baqueira-beret/partes-usuarios/'},
     {title:'Baqueira Beret · web oficial',desc:'Información oficial y webcams.',url:'https://www.baqueira.es/'}
+    ,{title:'MeteoAran · Val d’Aran',desc:'Previsión local para el valle atlántico.',url:'https://meteoaran.com/es/forecast'},
+    {title:'Lauegi · Val d’Aran',desc:'Boletín nivológico y riesgo de aludes.',url:'https://lauegi.conselharan.org/'}
    ]
  },
  'grandvalira':{
@@ -312,11 +338,12 @@ const RESORTS={
     {name:'Media',alt:2200,lat:42.5425,lon:1.7330},
     {name:'Cima',alt:2640,lat:42.5425,lon:1.7330}
    ],
-   sourceNote:'Grandvalira tiene varios sectores y microclimas; estas tres cotas son una representación general del dominio, no sustituyen la previsión sectorial. Consulta especialmente Grau Roig / Pas de la Casa o Soldeu / El Tarter según dónde vayas a esquiar.',
+   sourceNote:'Grandvalira tiene varios sectores y microclimas; Meteo.ad es la referencia meteorológica oficial de Andorra para previsión, isoterma 0 y boletines de aludes. Estas tres cotas son una representación general del dominio, no sustituyen la previsión sectorial.',
    links:[
     {title:'Infonieve · parte de nieve',desc:'Espesores, pistas, remontes y comentarios.',url:'https://www.infonieve.es/estacion-esqui/grandvalira/parte-de-nieve/'},
     {title:'Infonieve · partes de usuarios',desc:'Comentarios de esquiadores.',url:'https://www.infonieve.es/estacion-esqui/grandvalira/partes-usuarios/'},
     {title:'Grandvalira · meteo por sectores',desc:'Previsión y condiciones oficiales.',url:'https://www.grandvalira.com/en/resort/weather'}
+    ,{title:'Meteo.ad · Andorra',desc:'Previsión oficial, isoterma 0 y avisos.',url:'https://www.meteo.ad/'}
    ]
  },
  'boi-taull':{
@@ -348,6 +375,9 @@ const RESORTS={
    links:[
     {title:'Les 2 Alpes · meteo oficial',desc:'Boletín meteorológico de la estación.',url:'https://www.les2alpes.com/hiver/live/meteo/'},
     {title:'Les 2 Alpes · webcams y pistas',desc:'Webcams y estado en directo.',url:'https://www.les2alpes.com/hiver/live/'},
+    {title:'Météo-France · Alpes du Nord',desc:'Pronóstico de montaña oficial y BRA.',url:'https://meteofrance.com/alpes-du-nord'},
+    {title:'Skipass Météo',desc:'Análisis humano de situaciones y nevadas alpinas.',url:'https://www.skipass.com/meteo/'},
+    {title:'Bergfex · weather',desc:'Mapas y previsión de nieve por altitud.',url:'https://www.bergfex.com/'}
    ]
  },
  'alpe-dhuez':{
@@ -363,6 +393,9 @@ const RESORTS={
    links:[
     {title:'Alpe d’Huez · meteo oficial',desc:'Parte météo por sectores y altitud.',url:'https://www.alpedhuez.com/en/weather/'},
     {title:'Alpe d’Huez · webcams',desc:'Cámaras del dominio y condiciones visuales.',url:'https://www.alpedhuez.com/en/webcams'},
+    {title:'Météo-France · Alpes du Nord',desc:'Pronóstico de montaña oficial y BRA.',url:'https://meteofrance.com/alpes-du-nord'},
+    {title:'Skipass Météo',desc:'Análisis humano de situaciones y nevadas alpinas.',url:'https://www.skipass.com/meteo/'},
+    {title:'Bergfex · weather',desc:'Mapas y previsión de nieve por altitud.',url:'https://www.bergfex.com/'}
    ]
  },
  'val-thorens':{
@@ -378,6 +411,9 @@ const RESORTS={
    links:[
     {title:'Val Thorens · meteo oficial',desc:'Previsión y condiciones de nieve.',url:'https://www.valthorens.com/en/meteo/'},
     {title:'Val Thorens · snow info',desc:'Pistas, remontes y estado de nieve.',url:'https://www.valthorens.com/en/infos-neige/'},
+    {title:'Météo-France · Alpes du Nord',desc:'Pronóstico de montaña oficial y BRA.',url:'https://meteofrance.com/alpes-du-nord'},
+    {title:'Skipass Météo',desc:'Análisis humano de situaciones y nevadas alpinas.',url:'https://www.skipass.com/meteo/'},
+    {title:'Bergfex · weather',desc:'Mapas y previsión de nieve por altitud.',url:'https://www.bergfex.com/'}
    ]
  }
 };
@@ -407,7 +443,7 @@ function renderResortProfile(){
 async function requestModel(b,model){
   const params=new URLSearchParams({
     latitude:b.lat,longitude:b.lon,elevation:b.alt,
-    hourly:'temperature_2m,snowfall,precipitation_probability,wind_speed_10m,wind_gusts_10m,cloud_cover,visibility',
+    hourly:'temperature_2m,relative_humidity_2m,snowfall,rain,precipitation_probability,freezing_level_height,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,visibility',
     forecast_days:7,timezone:'Europe/Paris',models:model
   });
   const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString());
@@ -422,7 +458,7 @@ async function getBand(b){
   if(!usable.length){
     const params=new URLSearchParams({
       latitude:b.lat,longitude:b.lon,elevation:b.alt,
-      hourly:'temperature_2m,snowfall,precipitation_probability,wind_speed_10m,wind_gusts_10m,cloud_cover,visibility',
+      hourly:'temperature_2m,relative_humidity_2m,snowfall,rain,precipitation_probability,freezing_level_height,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,visibility',
       forecast_days:7,timezone:'Europe/Paris'
     });
     const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString());
@@ -451,15 +487,50 @@ function packStats(pack,key,start,end,mode){
   const values=pack.models.map(m=>modelMetric(m,key,start,end,mode)).filter(Number.isFinite);
   return {mid:median(values),low:values.length?Math.min(...values):NaN,high:values.length?Math.max(...values):NaN,values};
 }
+function compass(degrees){
+  if(!Number.isFinite(degrees))return '—';
+  return ['N','NE','E','SE','S','SW','W','NW'][Math.round((degrees%360)/45)%8];
+}
+function weatherLabel(code){
+  if(!Number.isFinite(code))return '—';
+  if(code===0)return 'Despejado'; if(code<=3)return 'Nubes';
+  if(code<=67)return 'Lluvia'; if(code<=77)return 'Nieve';
+  if(code<=82)return 'Chubascos'; if(code<=86)return 'Nieve'; return 'Tormenta';
+}
+function renderNextDay(){
+  const pack=packs[selectedBand],windows=[];
+  for(let i=0;i<4;i++){const start=addHours(forecastStart,i*6);windows.push({start,stop:addHours(start,6)})}
+  $('dayBand').textContent=RESORTS[currentId].bands[selectedBand].name+' · '+RESORTS[currentId].bands[selectedBand].alt.toLocaleString('es-ES')+'m';
+  $('nextDayGrid').innerHTML=windows.map(win=>{
+    const snow=packStats(pack,'snowfall',win.start,win.stop,'sum');
+    const temp=packStats(pack,'temperature_2m',win.start,win.stop,'avg');
+    const rain=packStats(pack,'precipitation_probability',win.start,win.stop,'max');
+    const wind=packStats(pack,'wind_speed_10m',win.start,win.stop,'avg');
+    const gust=packStats(pack,'wind_gusts_10m',win.start,win.stop,'max');
+    const freeze=packStats(pack,'freezing_level_height',win.start,win.stop,'avg');
+    const humidity=packStats(pack,'relative_humidity_2m',win.start,win.stop,'avg');
+    const direction=packStats(pack,'wind_direction_10m',win.start,win.stop,'avg');
+    const code=packStats(pack,'weather_code',win.start,win.stop,'max');
+    return '<article class="day-slot"><h3>'+esc(dateLabel(win.start,true))+'–'+esc(dateLabel(win.stop))+'</h3>'+
+      '<strong>'+fmt(snow.mid)+' cm nieve</strong><dl>'+
+      '<dt>Tiempo</dt><dd>'+esc(weatherLabel(code.mid))+'</dd>'+
+      '<dt>Temperatura</dt><dd>'+fmt(temp.mid)+' °C</dd>'+
+      '<dt>Precipitación</dt><dd>'+fmt(rain.mid,0)+' %</dd>'+
+      '<dt>Viento</dt><dd>'+fmt(wind.mid,0)+' '+esc(compass(direction.mid))+'</dd>'+
+      '<dt>Racha máxima</dt><dd>'+fmt(gust.mid,0)+' km/h</dd>'+
+      '<dt>Cota 0 °C</dt><dd>'+fmt(freeze.mid,0)+' m</dd>'+
+      '<dt>Humedad</dt><dd>'+fmt(humidity.mid,0)+' %</dd></dl></article>';
+  }).join('');
+}
 function renderChart(){
   const pack=packs[selectedBand],isPhone=window.matchMedia('(max-width: 720px)').matches;
-  const intervalHours=isPhone?6:3,windowCount=72/intervalHours,end=addHours(forecastStart,72),windows=[];
+  const intervalHours=6,windowCount=72/intervalHours,end=addHours(forecastStart,72),windows=[];
   for(let i=0;i<windowCount;i++){const start=addHours(forecastStart,i*intervalHours),stop=addHours(start,intervalHours);windows.push({start,stop,...packStats(pack,'snowfall',start,stop,'sum')})}
   const total72=packStats(pack,'snowfall',forecastStart,end,'sum');
   const total24=packStats(pack,'snowfall',forecastStart,addHours(forecastStart,24),'sum');
   const peak=windows.reduce((best,w)=>w.mid>best.mid?w:best,windows[0]);
   $('chartBand').textContent=RESORTS[currentId].bands[selectedBand].name+' · '+RESORTS[currentId].bands[selectedBand].alt.toLocaleString('es-ES')+'m';
-  $('chartPeriodDescription').textContent=isPhone?'Nieve nueva por bloques de 6 horas · vista adaptada a móvil.':'Centímetros previstos por cada ventana de 3 horas.';
+  $('chartPeriodDescription').textContent='Centímetros previstos por cada ventana fija de 6 horas.';
   $('total72').textContent=fmt(total72.mid)+' cm';
   $('total24').textContent=fmt(total24.mid)+' cm';
   $('peakWindow').textContent=Number.isFinite(peak.mid)&&peak.mid>0.05?dateLabel(peak.start)+' · '+fmt(peak.mid)+'cm':'Sin pico claro';
@@ -491,7 +562,7 @@ function renderChart(){
   $('snowChart').innerHTML=svg;
   const modelTotals=pack.models.map(m=>({name:modelName(m.id),value:modelMetric(m,'snowfall',forecastStart,end,'sum')}));
   renderAgreement(modelTotals,total72);
-  renderConditions();
+  renderNextDay();renderConditions();
   lastShareText='SKI FORECAST · '+RESORTS[currentId].name+'\\n'+$('updated').textContent+'\\nAltitud: '+RESORTS[currentId].bands[selectedBand].name+' '+RESORTS[currentId].bands[selectedBand].alt+'m\\nNieve próximas 24h: '+fmt(total24.mid)+' cm\\nNieve próximas 72h: '+fmt(total72.mid)+' cm\\nPico: '+$('peakWindow').textContent+'\\nFuentes meteorológicas: Open-Meteo; fuentes locales enlazadas en el dashboard.';
 }
 function renderAgreement(modelTotals,total){
