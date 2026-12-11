@@ -16,6 +16,8 @@ A simple, Spanish-language ski weather dashboard for seven resorts across the Py
 
 Choose a resort from the dropdown. The application updates the location, three representative elevation bands and local reference links.
 
+The dashboard starts with a plain-language **24-hour TL;DR** and a model-agreement confidence label. It also reports the most recent significant snowfall event found in the previous seven days of hourly model history for the selected elevation. “Significant” means at least approximately 1 cm in a six-hour window; the displayed event can combine adjacent snowy windows. This is a model estimate, not an observed snow report.
+
 1. **Next-day detail:** four explicit 6-hour windows over the next 24 hours, including snowfall, temperature, precipitation probability, wind direction/speed, gusts, freezing level, humidity and a weather-code summary.
 2. **72-hour timeline:** six fixed 6-hour snowfall bars, with base / middle / summit selection.
 3. **Elevation heatmap:** 6-hour snowfall windows at three representative elevations.

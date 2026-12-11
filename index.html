@@ -81,6 +81,10 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .day-slot dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:0;font-size:11px}
 .day-slot dt{color:var(--muted)}.day-slot dd{margin:0;text-align:right;color:#e3f2ff;font-weight:700}
 .day-note{margin-top:10px}
+.summary-card{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.summary-text{font-size:20px;line-height:1.35;color:#edf4fb;margin:8px 0 0;max-width:680px}
+.last-snow{border-left:1px solid var(--line);padding-left:18px}
+.last-snow strong{display:block;color:#edf4fb;font-size:18px;line-height:1.3;margin-top:8px}
 .heat-desktop{display:block}
 .heat-mobile{display:none}
 @media(max-width:720px){
@@ -113,6 +117,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .chart-summary span{display:block;font-size:10px;line-height:1.25;margin-top:4px}
   .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .day-slot{padding:10px}
+  .summary-card{grid-template-columns:1fr;gap:14px}
+  .last-snow{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+  .summary-text{font-size:17px}
   .chart-scroll{margin:8px -3px 0;min-height:260px}
   #snowChart{width:100%;min-width:0;height:auto;min-height:260px}
   .legend{font-size:10px;gap:10px}
@@ -192,6 +199,14 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   <div class="stamp" id="status">Preparado para consultar previsiones.</div>
   <div class="stamp" id="updated">Sin actualización todavía</div>
 </header>
+
+<section class="section summary-section" aria-labelledby="summaryTitle">
+  <div class="section-head"><div><h2 id="summaryTitle">Resumen rápido</h2><p class="section-sub">Lectura sencilla de la cota seleccionada.</p></div><span class="confidence medium" id="summaryConfidence">Pendiente</span></div>
+  <div class="card summary-card">
+    <div><div class="alt-label">TL;DR · próximas 24h</div><p class="summary-text" id="summaryText">Actualiza la previsión para ver un resumen.</p></div>
+    <div class="last-snow"><div class="alt-label">Última nevada significativa</div><strong id="lastSnowText">—</strong><p class="note">Estimación de nieve nueva en la cota seleccionada durante los últimos 7 días.</p></div>
+  </div>
+</section>
 
 <section class="section">
   <div class="section-head">
@@ -444,7 +459,7 @@ async function requestModel(b,model){
   const params=new URLSearchParams({
     latitude:b.lat,longitude:b.lon,elevation:b.alt,
     hourly:'temperature_2m,relative_humidity_2m,snowfall,rain,precipitation_probability,freezing_level_height,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,visibility',
-    forecast_days:7,timezone:'Europe/Paris',models:model
+    past_days:7,forecast_days:7,timezone:'Europe/Paris',models:model
   });
   const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString());
   if(!response.ok)throw new Error(model+' respondió '+response.status);
@@ -459,7 +474,7 @@ async function getBand(b){
     const params=new URLSearchParams({
       latitude:b.lat,longitude:b.lon,elevation:b.alt,
       hourly:'temperature_2m,relative_humidity_2m,snowfall,rain,precipitation_probability,freezing_level_height,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover,visibility',
-      forecast_days:7,timezone:'Europe/Paris'
+      past_days:7,forecast_days:7,timezone:'Europe/Paris'
     });
     const response=await fetch('https://api.open-meteo.com/v1/forecast?'+params.toString());
     if(!response.ok)throw new Error('Open-Meteo respondió '+response.status+' para '+b.name);
@@ -496,6 +511,40 @@ function weatherLabel(code){
   if(code===0)return 'Despejado'; if(code<=3)return 'Nubes';
   if(code<=67)return 'Lluvia'; if(code<=77)return 'Nieve';
   if(code<=82)return 'Chubascos'; if(code<=86)return 'Nieve'; return 'Tormenta';
+}
+function confidenceFor(stats){
+  const spread=Number.isFinite(stats.low)&&Number.isFinite(stats.high)?stats.high-stats.low:Infinity;
+  const ratio=spread/Math.max(1,Math.abs(stats.mid||0));
+  if(stats.values.length<2||ratio>.8)return {label:'Confianza baja',className:'low'};
+  if(ratio<=.35)return {label:'Confianza alta',className:''};
+  return {label:'Confianza media',className:'medium'};
+}
+function renderSummary(){
+  const pack=packs[selectedBand],end=addHours(forecastStart,24);
+  const snow=packStats(pack,'snowfall',forecastStart,end,'sum');
+  const precip=packStats(pack,'precipitation_probability',forecastStart,end,'max');
+  const gust=packStats(pack,'wind_gusts_10m',forecastStart,end,'max');
+  const temp=packStats(pack,'temperature_2m',forecastStart,end,'avg');
+  const confidence=confidenceFor(snow);
+  const snowText=Number.isFinite(snow.mid)&&snow.mid>=2?'Se esperan '+fmt(snow.mid)+' cm de nieve nueva en las próximas 24 horas':
+    Number.isFinite(precip.mid)&&precip.mid>=50?'Hay probabilidad de precipitación en las próximas 24 horas, con poca nieve acumulada':
+    'Se espera un periodo bastante estable durante las próximas 24 horas';
+  const windText=Number.isFinite(gust.mid)&&gust.mid>=60?' y rachas fuertes en altura':' y viento sin rachas destacadas';
+  $('summaryText').textContent=snowText+', con una temperatura media de '+fmt(temp.mid)+' °C'+windText+'.';
+  $('summaryConfidence').className='confidence '+confidence.className;
+  $('summaryConfidence').textContent=confidence.label;
+  const windows=[];
+  for(let i=-28;i<0;i+=1){
+    const start=addHours(forecastStart,i*6),stop=addHours(start,6);
+    const stats=packStats(pack,'snowfall',start,stop,'sum');
+    windows.push({start,stop,stats});
+  }
+  let last=-1;
+  windows.forEach((window,i)=>{if(Number.isFinite(window.stats.mid)&&window.stats.mid>=1)last=i});
+  if(last<0){$('lastSnowText').textContent='No se detecta una nevada significativa en los últimos 7 días.';return}
+  let first=last,total=windows[last].stats.mid;
+  while(first>0&&Number.isFinite(windows[first-1].stats.mid)&&windows[first-1].stats.mid>=.2){first--;total+=windows[first].stats.mid}
+  $('lastSnowText').textContent=dateLabel(windows[first].start,true)+'–'+dateLabel(windows[last].stop)+' · '+fmt(total)+' cm';
 }
 function renderNextDay(){
   const pack=packs[selectedBand],windows=[];
@@ -562,7 +611,7 @@ function renderChart(){
   $('snowChart').innerHTML=svg;
   const modelTotals=pack.models.map(m=>({name:modelName(m.id),value:modelMetric(m,'snowfall',forecastStart,end,'sum')}));
   renderAgreement(modelTotals,total72);
-  renderNextDay();renderConditions();
+  renderSummary();renderNextDay();renderConditions();
   lastShareText='SKI FORECAST · '+RESORTS[currentId].name+'\\n'+$('updated').textContent+'\\nAltitud: '+RESORTS[currentId].bands[selectedBand].name+' '+RESORTS[currentId].bands[selectedBand].alt+'m\\nNieve próximas 24h: '+fmt(total24.mid)+' cm\\nNieve próximas 72h: '+fmt(total72.mid)+' cm\\nPico: '+$('peakWindow').textContent+'\\nFuentes meteorológicas: Open-Meteo; fuentes locales enlazadas en el dashboard.';
 }
 function renderAgreement(modelTotals,total){
@@ -631,6 +680,7 @@ async function selectResort(id){
   document.querySelectorAll('[data-band]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.band)===1)));
   renderResortProfile();
   $('total72').textContent='— cm';$('total24').textContent='— cm';$('peakWindow').textContent='—';
+  $('summaryText').textContent='Actualiza la previsión para ver un resumen.';$('summaryConfidence').className='confidence medium';$('summaryConfidence').textContent='Pendiente';$('lastSnowText').textContent='—';
   $('consensusTotal').textContent='— cm';$('modelBars').innerHTML='<p class="note">Cargando modelos…</p>';
   $('heatmap').innerHTML='<p class="note">Cargando previsión…</p>';
   $('temp24').textContent='— °C';$('gust24').textContent='— km/h';$('vis24').textContent='— km';
