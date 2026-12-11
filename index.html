@@ -93,7 +93,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .webcam-preview{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0d1d2c;min-height:320px;margin-bottom:12px}
 .webcam-preview iframe{display:block;width:100%;height:420px;border:0;background:#0d1d2c}
 .webcam-fallback{padding:10px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-.section-nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-top:12px;background:rgba(8,17,29,.92);backdrop-filter:blur(12px);scrollbar-width:thin}
+.section-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:8px 10px;margin-top:12px;background:#102338;border:1px solid #3c5973;border-radius:13px;box-shadow:0 8px 24px rgba(0,0,0,.28);backdrop-filter:blur(12px);scrollbar-width:thin}
+.nav-label{flex:0 0 auto;color:var(--violet);font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;padding-right:3px}
 .section-nav a{flex:0 0 auto;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:750;transition:background .15s,color .15s,border-color .15s}
 .section-nav a:hover,.section-nav a.active{background:linear-gradient(135deg,#2c6382,#5a478e);border-color:#77c7ff;color:#fff}
 .webcam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
@@ -232,7 +233,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </header>
 
 <nav class="section-nav" id="sectionNav" aria-label="Navegación rápida">
-  <a href="#section-24">24h</a><a href="#section-72">72h</a><a href="#section-cams">Webcams</a><a href="#section-altitude">Altitudes</a><a href="#section-models">Modelos</a><a href="#section-conditions">Condiciones</a><a href="#section-sources">Fuentes</a>
+  <span class="nav-label">Ir a</span><a class="active" href="#section-24">24h</a><a href="#section-72">72h</a><a href="#section-cams">Webcams</a><a href="#section-altitude">Altitudes</a><a href="#section-models">Modelos</a><a href="#section-conditions">Condiciones</a><a href="#section-sources">Fuentes</a>
 </nav>
 
 <section class="section summary-section" aria-labelledby="summaryTitle">
