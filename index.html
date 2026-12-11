@@ -85,6 +85,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .summary-text{font-size:20px;line-height:1.35;color:#edf4fb;margin:8px 0 0;max-width:680px}
 .last-snow{border-left:1px solid var(--line);padding-left:18px}
 .last-snow strong{display:block;color:#edf4fb;font-size:18px;line-height:1.3;margin-top:8px}
+.webcam-preview{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0d1d2c;min-height:320px;margin-bottom:12px}
+.webcam-preview iframe{display:block;width:100%;height:420px;border:0;background:#0d1d2c}
+.webcam-fallback{padding:10px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .heat-desktop{display:block}
 .heat-mobile{display:none}
 @media(max-width:720px){
@@ -120,6 +123,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .summary-card{grid-template-columns:1fr;gap:14px}
   .last-snow{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
   .summary-text{font-size:17px}
+  .webcam-preview{min-height:250px}
+  .webcam-preview iframe{height:300px}
   .chart-scroll{margin:8px -3px 0;min-height:260px}
   #snowChart{width:100%;min-width:0;height:auto;min-height:260px}
   .legend{font-size:10px;gap:10px}
@@ -294,6 +299,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <section class="section">
   <div class="section-head"><div><h2>07 · Webcams en directo</h2><p class="section-sub">Comprueba visibilidad, nieve y viento en la estación seleccionada.</p></div><span class="pill">LIVE</span></div>
   <div class="card">
+    <div class="webcam-preview" id="webcamPreview"><p class="note">Selecciona una estación para cargar su vista de webcams.</p></div>
     <div class="source-grid" id="webcamSources"><p class="note">Selecciona una estación para ver sus webcams.</p></div>
     <p class="rider-note">Las webcams son observaciones visuales: pueden estar oscuras, congeladas o desactualizadas. Comprueba varias cotas y sectores antes de interpretar la nieve.</p>
   </div>
@@ -465,6 +471,8 @@ function renderResortProfile(){
   $('snowForecastLink').href=resort.snowForecast.url;
   $('snowForecastTitle').textContent='Snow-Forecast · '+resort.snowForecast.title+' ↗';
   $('snowForecastDesc').textContent=resort.snowForecast.desc;
+  const webcamOverview=resort.webcams[0];
+  $('webcamPreview').innerHTML='<iframe src="'+esc(webcamOverview.url)+'" title="Vista de webcams de '+esc(resort.name)+'" loading="lazy" referrerpolicy="no-referrer"></iframe><div class="webcam-fallback">Si la vista no carga porque el sitio bloquea la inserción, abre directamente: <a href="'+esc(webcamOverview.url)+'" target="_blank" rel="noopener noreferrer">'+esc(webcamOverview.title)+' ↗</a></div>';
   $('webcamSources').innerHTML=resort.webcams.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
   $('localPill').textContent=currentId==='grandvalira'?'ANDORRA':(currentId==='les-2-alpes'||currentId==='alpe-dhuez'||currentId==='val-thorens'?'ALPES · FRANCIA':'PIRINEOS');
   $('localSources').innerHTML=resort.links.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
