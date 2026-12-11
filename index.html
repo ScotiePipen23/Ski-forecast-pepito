@@ -292,7 +292,15 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2 id="localTitle">07 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
+  <div class="section-head"><div><h2>07 · Webcams en directo</h2><p class="section-sub">Comprueba visibilidad, nieve y viento en la estación seleccionada.</p></div><span class="pill">LIVE</span></div>
+  <div class="card">
+    <div class="source-grid" id="webcamSources"><p class="note">Selecciona una estación para ver sus webcams.</p></div>
+    <p class="rider-note">Las webcams son observaciones visuales: pueden estar oscuras, congeladas o desactualizadas. Comprueba varias cotas y sectores antes de interpretar la nieve.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2 id="localTitle">08 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
   <div class="card">
     <div class="source-grid" id="localSources"></div>
     <p class="rider-note" id="localNote">Los informes de usuarios son observaciones subjetivas. Revisa siempre la fecha del parte y el sector descrito. No se mezclan con la predicción meteorológica.</p>
@@ -313,6 +321,7 @@ const RESORTS={
    name:'La Molina',region:'Pirineo catalán · España',profile:'Pirineos · Infonieve',
    profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
    snowForecast:{title:'La Molina · 6-day forecast',url:'https://www.snow-forecast.com/resorts/La-Molina/6day/top',desc:'Forecast por elevación para La Molina.'},
+   webcams:[{title:'La Molina · webcams oficiales',desc:'Cámaras de FGC y vistas de la estación.',url:'https://www.lamolina.cat/es/estacion/webcams/'},{title:'La Molina · cámaras por cotas',desc:'Comparativa de base, media y cima.',url:'https://www.infonieve.es/estacion-esqui/la-molina/webcams/'}],
    bands:[
     {name:'Base',alt:1667,lat:42.3370,lon:1.9415},
     {name:'Media',alt:2100,lat:42.3370,lon:1.9415},
@@ -330,6 +339,7 @@ const RESORTS={
    name:'Baqueira Beret',region:'Val d’Aran · España',profile:'Pirineos · Infonieve',
    profileDesc:'Parte local de nieve, sectores, webcams y comentarios de usuarios.',
    snowForecast:{title:'Baqueira/Beret · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Baqueira-Beret/6day/top',desc:'Forecast por elevación para Baqueira/Beret.'},
+   webcams:[{title:'Baqueira Beret · webcams oficiales',desc:'Cámaras de Baqueira, Beret y Bonaigua.',url:'https://www.baqueira.es/webcams'},{title:'Baqueira · cámaras por cotas',desc:'Contrasta la zona alta con la base.',url:'https://www.infonieve.es/estacion-esqui/baqueira-beret/webcams/'}],
    bands:[
     {name:'Base',alt:1470,lat:42.69685,lon:0.93410},
     {name:'Media',alt:2030,lat:42.68454,lon:0.96278},
@@ -348,6 +358,7 @@ const RESORTS={
    name:'Grandvalira',region:'Andorra · Pirineos',profile:'Andorra · Infonieve + Grandvalira',
    profileDesc:'Parte local Infonieve y previsión oficial de Grandvalira por sectores.',
    snowForecast:{title:'Grandvalira · Pas de la Casa (sector)',url:'https://www.snow-forecast.com/resorts/Pas-de-la-Casa/6day/top',desc:'Página de Pas de la Casa; representa un sector, no todo el dominio Grandvalira.'},
+   webcams:[{title:'Grandvalira · webcams oficiales',desc:'Encamp, Soldeu, Grau Roig y Pas de la Casa.',url:'https://www.grandvalira.com/es/estacion/webcams'},{title:'Grandvalira · estado de pistas',desc:'Cámaras junto con aperturas por sector.',url:'https://www.grandvalira.com/es/estacion/estado-pistas'}],
    bands:[
     {name:'Base',alt:1710,lat:42.5425,lon:1.7330},
     {name:'Media',alt:2200,lat:42.5425,lon:1.7330},
@@ -365,6 +376,7 @@ const RESORTS={
    name:'Boí Taüll',region:'Alta Ribagorça · España',profile:'Pirineos · Infonieve',
    profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
    snowForecast:{title:'Boi Taull · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Boi-Taull/6day/top',desc:'Forecast por elevación para Boí Taüll.'},
+   webcams:[{title:'Boí Taüll · webcams oficiales',desc:'Vistas de la estación y sus cotas.',url:'https://www.boitaullresort.com/webcams/'},{title:'Boí Taüll · Infonieve',desc:'Cámaras y parte de nieve.',url:'https://www.infonieve.es/estacion-esqui/boi-taull/webcams/'}],
    bands:[
     {name:'Base',alt:2040,lat:42.47789,lon:0.86818},
     {name:'Media',alt:2390,lat:42.47789,lon:0.86818},
@@ -381,6 +393,7 @@ const RESORTS={
    name:'Les 2 Alpes',region:'Isère · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
    profileDesc:'Parte meteorológico oficial, estado del dominio y previsión Snow-Forecast.',
    snowForecast:{title:'Les Deux Alpes · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Les-Deux-Alpes/6day/top',desc:'Forecast por elevación para Les 2 Alpes.'},
+   webcams:[{title:'Les 2 Alpes · webcams oficiales',desc:'Glacier 3400, Glacier 3200, Bellecombe y La Fée.',url:'https://www.les2alpes.com/hiver/live/webcams/'},{title:'Les 2 Alpes · info live',desc:'Webcams, pistas, remontes y meteo en directo.',url:'https://www.les2alpes.com/hiver/live/'}],
    bands:[
     {name:'Base',alt:1650,lat:45.0077,lon:6.1256},
     {name:'Media',alt:2600,lat:45.0077,lon:6.1256},
@@ -399,6 +412,7 @@ const RESORTS={
    name:'Alpe d’Huez',region:'Oisans · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
    profileDesc:'Meteo oficial, webcams del dominio y previsión Snow-Forecast.',
    snowForecast:{title:'Alpe d’Huez · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Alpe-d-Huez/6day/top',desc:'Forecast por elevación para Alpe d’Huez.'},
+   webcams:[{title:'Alpe d’Huez · webcams oficiales',desc:'Pic Blanc, Marmottes, Signal y sectores del dominio.',url:'https://www.alpedhuez.com/en/webcams'},{title:'Alpe d’Huez · webcam 2100m',desc:'Vista de la estación y condiciones en media cota.',url:'https://www.alpedhuez.com/en/webcam-from-2100m-alpe-dhuez/'}],
    bands:[
     {name:'Base',alt:1860,lat:45.0910,lon:6.0680},
     {name:'Media',alt:2590,lat:45.0910,lon:6.0680},
@@ -417,6 +431,7 @@ const RESORTS={
    name:'Val Thorens',region:'Savoie · Alpes franceses',profile:'Alpes franceses · resort + Snow-Forecast',
    profileDesc:'Meteo oficial, snow info, webcams y previsión Snow-Forecast.',
    snowForecast:{title:'Val Thorens · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Val-Thorens/6day/top',desc:'Forecast por elevación para Val Thorens.'},
+   webcams:[{title:'Val Thorens · webcams oficiales',desc:'Snowcam, Cime Caron, Funitel Thorens y Lac Blanc.',url:'https://www.valthorens.com/en/webcams/'},{title:'Val Thorens · webcams del dominio',desc:'Vistas de Val Thorens–Orelle y sectores altos.',url:'https://www.valthorens.com/en/infos-live/'}],
    bands:[
     {name:'Base',alt:2300,lat:45.2970,lon:6.5810},
     {name:'Media',alt:2700,lat:45.2970,lon:6.5810},
@@ -450,6 +465,7 @@ function renderResortProfile(){
   $('snowForecastLink').href=resort.snowForecast.url;
   $('snowForecastTitle').textContent='Snow-Forecast · '+resort.snowForecast.title+' ↗';
   $('snowForecastDesc').textContent=resort.snowForecast.desc;
+  $('webcamSources').innerHTML=resort.webcams.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
   $('localPill').textContent=currentId==='grandvalira'?'ANDORRA':(currentId==='les-2-alpes'||currentId==='alpe-dhuez'||currentId==='val-thorens'?'ALPES · FRANCIA':'PIRINEOS');
   $('localSources').innerHTML=resort.links.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
   $('localNote').textContent=resort.sourceNote+' Las fuentes externas se abren en su página original; esta V1 no descarga ni republica partes o comentarios.';

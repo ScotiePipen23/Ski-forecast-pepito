@@ -24,6 +24,7 @@ The dashboard starts with a plain-language **24-hour TL;DR** and a model-agreeme
 4. **Model comparison:** individual snowfall totals for available Météo-France, ECMWF IFS and ICON feeds, plus a median and minimum-to-maximum spread.
 5. **Mountain conditions:** average temperature, maximum gust and average visibility over the next 24 hours.
 6. **Local source links:** resort-specific snow report, official weather, webcams and community reports.
+7. **Live webcams:** a dedicated selected-resort section with official camera pages and an additional elevation/sector cross-check where available.
 
 ## Forecast data and local sources
 
