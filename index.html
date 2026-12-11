@@ -9,6 +9,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1421;--panel:#142235;--panel2:#1a2c43;--text:#edf4fb;--muted:#9fb1c5;--line:#2b4059;--blue:#77c7ff;--green:#73d6a0;--amber:#ffd17a;--red:#ff9a9a;--violet:#c4a7ff;--orange:#ffad73}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0d1b2b,#08111d 70%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html{scroll-behavior:smooth}
 a{color:var(--blue)}.wrap{max-width:1080px;margin:auto;padding:20px 16px 46px}
 .hero{border:1px solid #3c5973;border-radius:22px;padding:22px;background:radial-gradient(circle at 90% 0%,rgba(196,167,255,.18),transparent 35%),linear-gradient(120deg,#193955,#15253a 65%,#182b3d)}
 .eyebrow{letter-spacing:.14em;text-transform:uppercase;color:#b9d9ef;font-size:10px;font-weight:800}
@@ -25,6 +26,7 @@ button.secondary{background:#263c54;color:var(--text);border:1px solid var(--lin
 .pill{display:inline-block;color:#c8e7ff;background:#213b54;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800}
 .profile-desc{font-size:11px;color:#bfd0de}
 .section{margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}.section-head h2{color:#eaf5ff}
+.section[id]{scroll-margin-top:58px}
 h2{font-size:19px;margin:0}.section-sub{color:var(--muted);font-size:12px;margin:3px 0 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}
 .chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -91,6 +93,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .webcam-preview{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0d1d2c;min-height:320px;margin-bottom:12px}
 .webcam-preview iframe{display:block;width:100%;height:420px;border:0;background:#0d1d2c}
 .webcam-fallback{padding:10px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.section-nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-top:12px;background:rgba(8,17,29,.92);backdrop-filter:blur(12px);scrollbar-width:thin}
+.section-nav a{flex:0 0 auto;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:750;transition:background .15s,color .15s,border-color .15s}
+.section-nav a:hover,.section-nav a.active{background:linear-gradient(135deg,#2c6382,#5a478e);border-color:#77c7ff;color:#fff}
 .webcam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
 .camera-tile{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#0b1421}
 .camera-tile iframe,.camera-tile img{display:block;width:100%;height:220px;border:0;object-fit:cover;background:#0d1d2c}
@@ -135,6 +140,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .webcam-preview iframe{height:300px}
   .webcam-grid{grid-template-columns:1fr;padding:7px}
   .camera-tile iframe,.camera-tile img{height:210px}
+  .section-nav{margin-left:-3px;margin-right:-3px;padding-left:3px;padding-right:3px}
   .chart-scroll{margin:8px -3px 0;min-height:260px}
   #snowChart{width:100%;min-width:0;height:auto;min-height:260px}
   .legend{font-size:10px;gap:10px}
@@ -225,6 +231,10 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   <div class="stamp" id="updated">Sin actualización todavía</div>
 </header>
 
+<nav class="section-nav" id="sectionNav" aria-label="Navegación rápida">
+  <a href="#section-24">24h</a><a href="#section-72">72h</a><a href="#section-cams">Webcams</a><a href="#section-altitude">Altitudes</a><a href="#section-models">Modelos</a><a href="#section-conditions">Condiciones</a><a href="#section-sources">Fuentes</a>
+</nav>
+
 <section class="section summary-section" aria-labelledby="summaryTitle">
   <div class="section-head"><div><h2 id="summaryTitle">Resumen rápido</h2><p class="section-sub">Lectura sencilla de la cota seleccionada.</p></div><span class="confidence medium" id="summaryConfidence">Pendiente</span></div>
   <div class="card summary-card">
@@ -233,7 +243,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="section-24">
   <div class="section-head">
     <div><h2>01 · Próximas 24 horas</h2><p class="section-sub">Cuatro ventanas fijas de 6 horas con más detalle meteorológico.</p></div>
     <div class="tabs" role="group" aria-label="Seleccionar altitud">
@@ -249,7 +259,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="section-72">
   <div class="section-head">
     <div><h2>02 · Nieve en las próximas 72 horas</h2><p class="section-sub" id="chartPeriodDescription">Centímetros previstos por cada ventana fija de 6 horas.</p></div>
   </div>
@@ -266,8 +276,17 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </section>
 
-<section class="section">
-  <div class="section-head"><div><h2>03 · ¿Dónde nevará?</h2><p class="section-sub">Nieve prevista cada 6 horas según altitud.</p></div></div>
+<section class="section" id="section-cams">
+  <div class="section-head"><div><h2>03 · Webcams en directo</h2><p class="section-sub">Comprueba visibilidad, nieve y viento en la estación seleccionada.</p></div><span class="pill">LIVE</span></div>
+  <div class="card">
+    <div class="webcam-preview" id="webcamPreview"><p class="note">Selecciona una estación para cargar su vista de webcams.</p></div>
+    <div class="source-grid" id="webcamSources"><p class="note">Selecciona una estación para ver sus webcams.</p></div>
+    <p class="rider-note">Las webcams son observaciones visuales: pueden estar oscuras, congeladas o desactualizadas. Comprueba varias cotas y sectores antes de interpretar la nieve.</p>
+  </div>
+</section>
+
+<section class="section" id="section-altitude">
+  <div class="section-head"><div><h2>04 · ¿Dónde nevará?</h2><p class="section-sub">Nieve prevista cada 6 horas según altitud.</p></div></div>
   <div class="card">
     <div class="heat-wrap" id="heatmap"><p class="note">Esperando datos.</p></div>
     <div class="heat-legend">
@@ -276,8 +295,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </section>
 
-<section class="section">
-  <div class="section-head"><div><h2>04 · Acuerdo entre modelos</h2><p class="section-sub">Comparación de la nieve total prevista en 72h para la altitud seleccionada.</p></div></div>
+<section class="section" id="section-models">
+  <div class="section-head"><div><h2>05 · Acuerdo entre modelos</h2><p class="section-sub">Comparación de la nieve total prevista en 72h para la altitud seleccionada.</p></div></div>
   <div class="card conf-layout">
     <div>
       <div class="alt-label">Previsión central · P50</div>
@@ -289,8 +308,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </section>
 
-<section class="section">
-  <div class="section-head"><div><h2>05 · Condiciones de montaña</h2><p class="section-sub">Lectura rápida para la cota seleccionada.</p></div></div>
+<section class="section" id="section-conditions">
+  <div class="section-head"><div><h2>06 · Condiciones de montaña</h2><p class="section-sub">Lectura rápida para la cota seleccionada.</p></div></div>
   <div class="conditions">
     <div class="condition"><span>Temperatura media · próximas 24h</span><strong id="temp24">— °C</strong></div>
     <div class="condition"><span>Racha máxima · próximas 24h</span><strong id="gust24">— km/h</strong></div>
@@ -298,8 +317,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </section>
 
-<section class="section">
-  <div class="section-head"><div><h2>06 · Forecast cross-checks</h2><p class="section-sub">Fuentes externas y regionales para contrastar la previsión.</p></div><span class="pill">TODAS LAS REGIONES</span></div>
+<section class="section" id="section-sources">
+  <div class="section-head"><div><h2>07 · Forecast cross-checks</h2><p class="section-sub">Fuentes externas y regionales para contrastar la previsión.</p></div><span class="pill">TODAS LAS REGIONES</span></div>
   <div class="card">
     <div class="source-grid">
       <a class="source-link" id="windyLink" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">
@@ -313,15 +332,6 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
       </a>
     </div>
     <p class="rider-note">Úsalas como contraste, no como votos independientes adicionales: Windy permite revisar distintos modelos meteorológicos; Snow-Forecast explica que parte de GFS y aplica su propio ajuste de temperatura y topografía por altitud. En Grandvalira, el enlace de Snow-Forecast corresponde al sector Pas de la Casa, no a todo el dominio.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head"><div><h2>07 · Webcams en directo</h2><p class="section-sub">Comprueba visibilidad, nieve y viento en la estación seleccionada.</p></div><span class="pill">LIVE</span></div>
-  <div class="card">
-    <div class="webcam-preview" id="webcamPreview"><p class="note">Selecciona una estación para cargar su vista de webcams.</p></div>
-    <div class="source-grid" id="webcamSources"><p class="note">Selecciona una estación para ver sus webcams.</p></div>
-    <p class="rider-note">Las webcams son observaciones visuales: pueden estar oscuras, congeladas o desactualizadas. Comprueba varias cotas y sectores antes de interpretar la nieve.</p>
   </div>
 </section>
 
@@ -850,6 +860,12 @@ document.querySelectorAll('[data-band]').forEach(btn=>btn.addEventListener('clic
 $('resortSelect').addEventListener('change',e=>selectResort(e.target.value));
 window.matchMedia('(max-width: 720px)').addEventListener('change',()=>{if(packs.length){renderChart();renderHeatmap()}});
 $('run').addEventListener('click',run);
+const navLinks=[...document.querySelectorAll('#sectionNav a')];
+const navSections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+  const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-18% 0px -65% 0px',threshold:0});
+  navSections.forEach(section=>navObserver.observe(section));
+}
 $('share').addEventListener('click',async()=>{
   if(!lastShareText){alert('Actualiza primero la previsión.');return}
   if(navigator.share){try{await navigator.share({title:'Ski Forecast · '+RESORTS[currentId].name,text:lastShareText})}catch(e){}}

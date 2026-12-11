@@ -23,11 +23,13 @@ The dashboard starts with a plain-language **24-hour TL;DR** and a model-agreeme
 
 1. **Next-day detail:** four explicit 6-hour windows over the next 24 hours, including snowfall, temperature, precipitation probability, wind direction/speed, gusts, freezing level, humidity and a weather-code summary.
 2. **72-hour timeline:** six fixed 6-hour snowfall bars, with base / middle / summit selection.
-3. **Elevation heatmap:** 6-hour snowfall windows at three representative elevations.
-4. **Model comparison:** individual snowfall totals for available Météo-France, ECMWF IFS and ICON feeds, plus a median and minimum-to-maximum spread.
-5. **Mountain conditions:** average temperature, maximum gust and average visibility over the next 24 hours.
-6. **Local source links:** resort-specific snow report, official weather, webcams and community reports.
-7. **Live webcams:** a dedicated selected-resort section with 2–4 individual camera tiles where the provider exposes stable camera players or thumbnails, plus direct official links as fallbacks.
+3. **Live webcams:** immediately after the 72-hour view, with 2–4 individual camera tiles where the provider exposes stable camera players or thumbnails, plus direct official links as fallbacks.
+4. **Elevation heatmap:** 6-hour snowfall windows at three representative elevations.
+5. **Model comparison:** individual snowfall totals for available Météo-France, ECMWF IFS and ICON feeds, plus a median and minimum-to-maximum spread.
+6. **Mountain conditions:** average temperature, maximum gust and average visibility over the next 24 hours.
+7. **Local source links:** resort-specific snow report, official weather, webcams and community reports.
+
+A sticky quick-navigation bar stays visible while scrolling and highlights the current section; on mobile it becomes horizontally scrollable.
 
 ## Forecast data and local sources
 
