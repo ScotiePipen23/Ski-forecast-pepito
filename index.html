@@ -7,10 +7,10 @@
 <meta name="description" content="Previsión de nieve multiestación para Pirineos y Alpes.">
 <title>Ski Forecast · Multi-resort Intelligence</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1421;--panel:#142235;--panel2:#1a2c43;--text:#edf4fb;--muted:#9fb1c5;--line:#2b4059;--blue:#77c7ff;--green:#73d6a0;--amber:#ffd17a;--red:#ff9a9a}
+:root{color-scheme:dark;--bg:#0b1421;--panel:#142235;--panel2:#1a2c43;--text:#edf4fb;--muted:#9fb1c5;--line:#2b4059;--blue:#77c7ff;--green:#73d6a0;--amber:#ffd17a;--red:#ff9a9a;--violet:#c4a7ff;--orange:#ffad73}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0d1b2b,#08111d 70%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--blue)}.wrap{max-width:1080px;margin:auto;padding:20px 16px 46px}
-.hero{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(120deg,#193955,#15253a 65%,#182b3d)}
+.hero{border:1px solid #3c5973;border-radius:22px;padding:22px;background:radial-gradient(circle at 90% 0%,rgba(196,167,255,.18),transparent 35%),linear-gradient(120deg,#193955,#15253a 65%,#182b3d)}
 .eyebrow{letter-spacing:.14em;text-transform:uppercase;color:#b9d9ef;font-size:10px;font-weight:800}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.04;margin:8px 0}.sub{color:#c3d2e0;max-width:700px;margin:0}
 .select-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:18px}
@@ -24,13 +24,13 @@ button.secondary{background:#263c54;color:var(--text);border:1px solid var(--lin
 .profile{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:11px}
 .pill{display:inline-block;color:#c8e7ff;background:#213b54;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800}
 .profile-desc{font-size:11px;color:#bfd0de}
-.section{margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.section{margin-top:22px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}.section-head h2{color:#eaf5ff}
 h2{font-size:19px;margin:0}.section-sub{color:var(--muted);font-size:12px;margin:3px 0 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}
 .chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tabs{display:flex;gap:5px;background:#0f1d2c;border:1px solid var(--line);padding:4px;border-radius:12px}
 .tabs button{background:transparent;color:var(--muted);padding:7px 10px;font-size:12px}
-.tabs button[aria-pressed=true]{background:#28445e;color:#fff}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#36749a,#674e9c);color:#fff}
 .chart-summary{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin:13px 0 2px}
 .chart-summary strong{font-size:27px}.chart-summary span{font-size:12px;color:var(--muted)}
 .chart-scroll,.heat-wrap{overflow-x:auto;margin-top:8px}
@@ -55,6 +55,9 @@ h2{font-size:19px;margin:0}.section-sub{color:var(--muted);font-size:12px;margin
 .model-name{color:#c7d7e7}.track{height:9px;background:#0c1927;border-radius:20px;overflow:hidden}.bar{height:100%;border-radius:20px;background:linear-gradient(90deg,#4d94c0,#9bdcff)}
 .conditions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .condition{background:#192b40;border:1px solid var(--line);border-radius:13px;padding:12px}
+.condition:nth-child(1){border-color:#496b86;background:linear-gradient(145deg,#192b40,#193a50)}
+.condition:nth-child(2){border-color:#715b3b;background:linear-gradient(145deg,#192b40,#3a3023)}
+.condition:nth-child(3){border-color:#4b6580;background:linear-gradient(145deg,#192b40,#202c47)}
 .condition strong{display:block;font-size:21px}.condition span{font-size:11px;color:var(--muted)}
 .source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .source-link{display:block;text-decoration:none;background:#192b40;border:1px solid var(--line);padding:13px;border-radius:13px;transition:border-color .15s}
@@ -193,13 +196,23 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
     <div class="select-wrap">
       <label for="resortSelect">SELECCIONA UNA ESTACIÓN</label>
       <select id="resortSelect" aria-label="Selecciona una estación">
-        <option value="la-molina">La Molina · Pirineo catalán</option>
-        <option value="baqueira-beret">Baqueira Beret · Val d'Aran</option>
-        <option value="grandvalira">Grandvalira · Andorra</option>
-        <option value="boi-taull">Boí Taüll · Alta Ribagorça</option>
-        <option value="les-2-alpes">Les 2 Alpes · Alpes franceses</option>
-        <option value="alpe-dhuez">Alpe d'Huez · Alpes franceses</option>
-        <option value="val-thorens">Val Thorens · Alpes franceses</option>
+        <option value="" selected>Elige una estación para empezar…</option>
+        <optgroup label="Pirineos · España">
+          <option value="la-molina">La Molina · Pirineo catalán</option>
+          <option value="masella">La Masella · La Cerdanya</option>
+          <option value="baqueira-beret">Baqueira Beret · Val d'Aran</option>
+          <option value="boi-taull">Boí Taüll · Alta Ribagorça</option>
+        </optgroup>
+        <optgroup label="Pirineos · Andorra">
+          <option value="grandvalira">Grandvalira</option>
+          <option value="ordino-arcalis">Ordino Arcalís</option>
+          <option value="pal-arinsal">Pal Arinsal</option>
+        </optgroup>
+        <optgroup label="Alpes franceses">
+          <option value="les-2-alpes">Les 2 Alpes</option>
+          <option value="alpe-dhuez">Alpe d'Huez</option>
+          <option value="val-thorens">Val Thorens</option>
+        </optgroup>
       </select>
     </div>
     <div class="actions">
@@ -388,6 +401,63 @@ const RESORTS={
     ,{title:'Meteo.ad · Andorra',desc:'Previsión oficial, isoterma 0 y avisos.',url:'https://www.meteo.ad/'}
    ]
  },
+ 'masella':{
+   name:'La Masella',region:'La Cerdanya · España',profile:'Pirineos · Meteocat + Masella',
+   profileDesc:'Previsión regional, webcams y estado oficial de La Masella.',
+   snowForecast:{title:'La Masella · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Masella/6day/top',desc:'Forecast por elevación para La Masella.'},
+   webcams:[{title:'La Masella · webcams oficiales',desc:'Pla de Masella, Cap del Bosc y La Tosa.',url:'https://www.masella.com/es/webcam'},{title:'La Masella · parte de nieve',desc:'Estado de pistas, remontes y espesores.',url:'https://www.masella.com/es/infoneu'}],
+   cameraTiles:[{title:'Pla de Masella · 1600m',image:'https://www.masella.com/cam1/mini/platmp.jpg',url:'https://www.masella.com/es/webcam'},{title:'Cap del Bosc · 2150m',image:'https://www.masella.com/cam1/mini/bosc2150tmp.jpg',url:'https://www.masella.com/es/webcam'},{title:'La Tosa · 2500m',image:'https://www.masella.com/cam1/mini/tosa2500tmp.jpg',url:'https://www.masella.com/es/webcam'}],
+   bands:[
+    {name:'Base',alt:1600,lat:42.3515,lon:1.8865},
+    {name:'Media',alt:2150,lat:42.3515,lon:1.8865},
+    {name:'Cima',alt:2535,lat:42.3515,lon:1.8865}
+   ],
+   sourceNote:'La Masella tiene una orientación y exposición distinta de La Molina aunque compartan el dominio Alp 2500. Usa las webcams y el parte de Masella para contrastar base, bosque y Tosa.',
+   links:[
+    {title:'La Masella · webcams',desc:'Cámaras oficiales por cotas.',url:'https://www.masella.com/es/webcam'},
+    {title:'La Masella · parte de nieve',desc:'Espesores y estado de pistas.',url:'https://www.masella.com/es/infoneu'},
+    {title:'Meteocat · Cataluña',desc:'Predicción y modelos regionales.',url:'https://www.meteocat.com/'},
+    {title:'Infonieve · La Masella',desc:'Parte y observaciones externas.',url:'https://www.infonieve.es/estacion-esqui/masella/'}
+   ]
+ },
+ 'ordino-arcalis':{
+   name:'Ordino Arcalís',region:'Andorra · Pirineos',profile:'Andorra · Meteo.ad + Ordino Arcalís',
+   profileDesc:'Previsión oficial, nieve, freeride y webcams de Ordino Arcalís.',
+   snowForecast:{title:'Ordino Arcalís · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Ordino-Arcalis/6day/top',desc:'Forecast por elevación para Ordino Arcalís.'},
+   webcams:[{title:'Ordino Arcalís · webcams oficiales',desc:'Webcams de La Coma, Creussans y Tristaina.',url:'https://www.ordinoarcalis.com/es/estacion/webcams'},{title:'Arcalís Info · cámaras',desc:'Piste cams y cámaras en directo por cotas.',url:'https://arcalisinfo.com/'}],
+   cameraTiles:[{title:'La Coma · 2228m',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15031&lg=es'},{title:'Cap de la Coma · 2554m',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15030&lg=es'},{title:'Mirador de Tristaina · 2701m',url:'https://www.ordinoarcalis.com/es/estacion/webcams'}],
+   bands:[
+    {name:'Base',alt:1940,lat:42.6250,lon:1.4830},
+    {name:'Media',alt:2228,lat:42.6250,lon:1.4830},
+    {name:'Cima',alt:2625,lat:42.6250,lon:1.4830}
+   ],
+   sourceNote:'Ordino Arcalís es más atlántica y de mayor orientación norte que otros sectores de Andorra. Consulta Meteo.ad, el boletín de aludes y las webcams de La Coma/Tristaina antes de salir.',
+   links:[
+    {title:'Ordino Arcalís · meteo oficial',desc:'Previsión, nieve y riesgo de avalancha.',url:'https://www.ordinoarcalis.com/es/estacion/meteorologia'},
+    {title:'Ordino Arcalís · webcams',desc:'Cámaras oficiales del dominio.',url:'https://www.ordinoarcalis.com/es/estacion/webcams'},
+    {title:'Meteo.ad · Andorra',desc:'Previsión oficial e isoterma 0.',url:'https://www.meteo.ad/'},
+    {title:'Arcalís Info',desc:'Piste cams y seguimiento local.',url:'https://arcalisinfo.com/'}
+   ]
+ },
+ 'pal-arinsal':{
+   name:'Pal Arinsal',region:'Andorra · Pirineos',profile:'Andorra · Pal Arinsal + Meteo.ad',
+   profileDesc:'Previsión, webcams y estado de los sectores Pal y Arinsal.',
+   snowForecast:{title:'Pal Arinsal · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Pal-Arinsal/6day/top',desc:'Forecast por elevación para Pal Arinsal.'},
+   webcams:[{title:'Pal Arinsal · webcams oficiales',desc:'Cámaras de los sectores Pal y Arinsal.',url:'https://www.palarinsal.com/es/estacio/webcams'},{title:'Pal Arinsal · web oficial',desc:'Estado de pistas y condiciones del dominio.',url:'https://www.palarinsal.com/es'}],
+   cameraTiles:[{title:'Pal · sector Pal',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15040&lg=es'},{title:'Arinsal · sector Arinsal',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15035&lg=es'},{title:'Pal Arinsal · vista oficial',url:'https://www.palarinsal.com/es/estacio/webcams'}],
+   bands:[
+    {name:'Base',alt:1550,lat:42.5725,lon:1.4840},
+    {name:'Media',alt:1950,lat:42.5725,lon:1.4840},
+    {name:'Cima',alt:2560,lat:42.5725,lon:1.4840}
+   ],
+   sourceNote:'Pal Arinsal combina los sectores boscosos de Pal y Arinsal, con diferencias de exposición y altitud. Contrasta webcams de ambos sectores con Meteo.ad y el estado oficial.',
+   links:[
+    {title:'Pal Arinsal · webcams',desc:'Cámaras oficiales por sector.',url:'https://www.palarinsal.com/es/estacio/webcams'},
+    {title:'Pal Arinsal · web oficial',desc:'Estado de pistas y remontes.',url:'https://www.palarinsal.com/es'},
+    {title:'Meteo.ad · Andorra',desc:'Previsión oficial e isoterma 0.',url:'https://www.meteo.ad/'},
+    {title:'Infonieve · Pal Arinsal',desc:'Parte y observaciones externas.',url:'https://www.infonieve.es/estacion-esqui/pal-arinsal/'}
+   ]
+ },
  'boi-taull':{
    name:'Boí Taüll',region:'Alta Ribagorça · España',profile:'Pirineos · Infonieve',
    profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
@@ -467,7 +537,7 @@ const RESORTS={
    ]
  }
 };
-let currentId='la-molina',packs=[],forecastStart=null,selectedBand=1,lastShareText='';
+let currentId=null,packs=[],forecastStart=null,selectedBand=1,lastShareText='',activeRequest=0;
 const fmt=(n,d=1)=>Number.isFinite(Number(n))?Number(n).toFixed(d):'—';
 const addHours=(date,h)=>new Date(date.getTime()+h*3600000);
 const median=(values)=>{const a=values.filter(Number.isFinite).slice().sort((x,y)=>x-y);if(!a.length)return NaN;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2};
@@ -476,9 +546,10 @@ function dateLabel(date,withDate=false){return new Intl.DateTimeFormat('es-ES',w
 function modelName(id){const m=MODEL_DEFS.find(x=>x.id===id);return m?m.label:id==='best_match'?'Best Match':id}
 function renderResortProfile(){
   const resort=RESORTS[currentId];
+  if(!resort)return;
   $('regionPill').textContent=resort.profile;
   $('profileDesc').textContent=resort.profileDesc;
-  $('localTitle').textContent='06 · Fuentes locales · '+resort.name;
+  $('localTitle').textContent='08 · Fuentes locales · '+resort.name;
   $('localSubtitle').textContent=resort.region+' · parte de nieve, comentarios y webcams.';
   const windyPoint=resort.bands[1];
   $('windyLink').href='https://www.windy.com/?snow,'+windyPoint.lat.toFixed(2)+','+windyPoint.lon.toFixed(2)+',9';
@@ -492,7 +563,7 @@ function renderResortProfile(){
     return '<figure class="camera-tile"><a href="'+esc(camera.url)+'" target="_blank" rel="noopener noreferrer">'+media+'<figcaption>'+esc(camera.title)+' ↗</figcaption></a></figure>';
   }).join('')+'</div><div class="webcam-fallback">Cada tarjeta es una cámara individual. Si un proveedor bloquea la vista integrada, abre la tarjeta para verla en su página original.</div>':'<div class="webcam-fallback">Este resort no expone feeds individuales estables para integrarlos aquí todavía. Abre el directorio oficial: <a href="'+esc(webcamOverview.url)+'" target="_blank" rel="noopener noreferrer">'+esc(webcamOverview.title)+' ↗</a></div>';
   $('webcamSources').innerHTML=resort.webcams.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
-  $('localPill').textContent=currentId==='grandvalira'?'ANDORRA':(currentId==='les-2-alpes'||currentId==='alpe-dhuez'||currentId==='val-thorens'?'ALPES · FRANCIA':'PIRINEOS');
+  $('localPill').textContent=resort.region.includes('Andorra')?'ANDORRA':(resort.region.includes('Alpes')?'ALPES · FRANCIA':'PIRINEOS');
   $('localSources').innerHTML=resort.links.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
   $('localNote').textContent=resort.sourceNote+' Las fuentes externas se abren en su página original; esta V1 no descarga ni republica partes o comentarios.';
   $('chartBand').textContent=resort.bands[selectedBand].name+' · '+resort.bands[selectedBand].alt.toLocaleString('es-ES')+'m';
@@ -529,7 +600,8 @@ async function getBand(b){
 function modelMetric(model,key,start,end,mode){
   const h=model.data.hourly,vals=[];
   for(let i=0;i<h.time.length;i++){
-    const t=new Date(h.time[i]);
+    const offset=Number(model.data.utc_offset_seconds||0);
+    const t=new Date(Date.parse(h.time[i]+'Z')-offset*1000);
     if(t>=start&&t<end){
       const raw=h[key]&&h[key][i];
       if(raw!==null&&raw!==undefined&&Number.isFinite(Number(raw)))vals.push(Number(raw));
@@ -716,9 +788,29 @@ function selectBand(i){
   if(packs.length)renderChart();
   else renderResortProfile();
 }
+function resetDashboard(){
+  $('regionPill').textContent='Sin estación seleccionada';
+  $('profileDesc').textContent='Elige un centro de esquí para cargar su previsión.';
+  $('status').textContent='Esperando una estación.';$('status').className='stamp';
+  $('updated').textContent='Sin actualización todavía';
+  $('summaryText').textContent='Elige una estación para ver el resumen de las próximas 24 horas.';
+  $('summaryConfidence').className='confidence medium';$('summaryConfidence').textContent='Pendiente';$('lastSnowText').textContent='—';
+  $('webcamPreview').innerHTML='<div class="webcam-fallback">Las webcams aparecerán después de elegir una estación.</div>';
+  $('webcamSources').innerHTML='<p class="note">Las fuentes locales aparecerán después de elegir una estación.</p>';
+  $('localSources').innerHTML='';$('localNote').textContent='Selecciona una estación para ver sus fuentes locales.';
+  $('total72').textContent='— cm';$('total24').textContent='— cm';$('peakWindow').textContent='—';
+  $('consensusTotal').textContent='— cm';$('modelBars').innerHTML='<p class="note">Elige una estación para comparar modelos.</p>';
+  $('heatmap').innerHTML='<p class="note">Elige una estación para cargar la previsión.</p>';
+  $('temp24').textContent='— °C';$('gust24').textContent='— km/h';$('vis24').textContent='— km';
+  $('chartBand').textContent='Cota media';$('dayBand').textContent='Cota media';
+  $('run').disabled=true;$('share').disabled=true;
+}
 async function selectResort(id){
+  activeRequest++;
+  if(!id){currentId=null;packs=[];lastShareText='';resetDashboard();return}
   if(!RESORTS[id])return;
   currentId=id;selectedBand=1;packs=[];
+  $('run').disabled=false;$('share').disabled=true;
   document.querySelectorAll('[data-band]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.band)===1)));
   renderResortProfile();
   $('total72').textContent='— cm';$('total24').textContent='— cm';$('peakWindow').textContent='—';
@@ -729,24 +821,30 @@ async function selectResort(id){
   await run();
 }
 async function run(){
+  if(!currentId)return;
+  const requestId=++activeRequest;
   const btn=$('run');btn.disabled=true;btn.textContent='Consultando…';
   $('status').textContent='Consultando modelos para '+RESORTS[currentId].name+'…';
   $('status').className='stamp loading';
   try{
     const resort=RESORTS[currentId];
-    packs=await Promise.all(resort.bands.map(getBand));
+    const nextPacks=await Promise.all(resort.bands.map(getBand));
+    if(requestId!==activeRequest)return;
+    packs=nextPacks;
     const totalModels=packs.reduce((n,p)=>n+p.models.length,0);
     forecastStart=new Date();forecastStart.setMinutes(0,0,0);forecastStart.setHours(forecastStart.getHours()+1);
     $('updated').textContent='Actualizado: '+new Intl.DateTimeFormat('es-ES',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Paris'}).format(new Date())+' · Open-Meteo';
     const fallback=packs.some(p=>p.models.some(m=>m.id==='best_match'));
     $('status').textContent=totalModels+' series recibidas · 3 cotas'+(fallback?' · alguna cota usa Best Match por falta de modelos específicos':'');
     $('status').className='stamp';
+    $('share').disabled=false;
     renderChart();renderHeatmap();
   }catch(e){
+    if(requestId!==activeRequest)return;
     $('status').innerHTML='<span class="error">No se pudo completar la previsión: '+esc(e.message)+'</span>';
     $('status').className='stamp';
     console.error(e);
-  }finally{btn.disabled=false;btn.textContent='↻ Actualizar'}
+  }finally{if(requestId===activeRequest){btn.disabled=false;btn.textContent='↻ Actualizar'}}
 }
 document.querySelectorAll('[data-band]').forEach(btn=>btn.addEventListener('click',()=>selectBand(Number(btn.dataset.band))));
 $('resortSelect').addEventListener('change',e=>selectResort(e.target.value));
@@ -758,8 +856,7 @@ $('share').addEventListener('click',async()=>{
   else if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(lastShareText);alert('Resumen copiado.')}catch(e){alert('No se pudo copiar el resumen.')} }
   else{alert(lastShareText)}
 });
-renderResortProfile();
-selectResort(currentId);
+resetDashboard();
 </script>
 </body>
 </html>

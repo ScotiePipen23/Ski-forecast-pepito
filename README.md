@@ -1,12 +1,15 @@
 # Ski Forecast · Multi-resort Intelligence
 
-A simple, Spanish-language ski weather dashboard for seven resorts across the Pyrenees, Andorra and the French Alps.
+A simple, Spanish-language ski weather dashboard for ten resorts across the Pyrenees, Andorra and the French Alps.
 
 ## Resorts
 
 - La Molina
+- La Masella
 - Baqueira Beret
 - Grandvalira
+- Ordino Arcalís
+- Pal Arinsal
 - Boí Taüll
 - Les 2 Alpes
 - Alpe d'Huez
@@ -14,7 +17,7 @@ A simple, Spanish-language ski weather dashboard for seven resorts across the Py
 
 ## V1 dashboard
 
-Choose a resort from the dropdown. The application updates the location, three representative elevation bands and local reference links.
+Choose a resort from the dropdown. No resort is selected on first load; after selection, the application updates the location, three representative elevation bands, webcam tiles and local reference links.
 
 The dashboard starts with a plain-language **24-hour TL;DR** and a model-agreement confidence label. It also reports the most recent significant snowfall event found in the previous seven days of hourly model history for the selected elevation. “Significant” means at least approximately 1 cm in a six-hour window; the displayed event can combine adjacent snowy windows. This is a model estimate, not an observed snow report.
 
@@ -35,7 +38,7 @@ The live weather chart requests model forecasts from the [Open-Meteo Forecast AP
 
 Unavailable model feeds are skipped. If all selected model requests fail at one elevation, the app requests Open-Meteo Best Match for that point.
 
-For the Spanish Pyrenees and Andorra resorts (La Molina, Baqueira Beret, Grandvalira and Boí Taüll), the local reference links now add the most relevant regional sources: [Meteocat](https://www.meteocat.com/) for La Molina/Catalonia, MeteoAran and the [Lauegi Val d’Aran bulletin](https://lauegi.conselharan.org/) for Baqueira, and [Meteo.ad](https://www.meteo.ad/) for Grandvalira/Andorra. [Infonieve](https://www.infonieve.es/) remains the practical cross-check for resort status, snow depth, webcams and user reports.
+For the Spanish Pyrenees and Andorra resorts, the local reference links now add the most relevant regional sources: [Meteocat](https://www.meteocat.com/) for La Molina and La Masella/Catalonia, MeteoAran and the [Lauegi Val d’Aran bulletin](https://lauegi.conselharan.org/) for Baqueira, and [Meteo.ad](https://www.meteo.ad/) for Grandvalira, Ordino Arcalís and Pal Arinsal. [Infonieve](https://www.infonieve.es/) remains the practical cross-check for resort status, snow depth, webcams and user reports.
 
 For the French Alps resorts (Les 2 Alpes, Alpe d'Huez and Val Thorens), the local reference links prioritise the official resort weather / snow information, webcams, [Météo-France's Alpes du Nord mountain forecasts](https://meteofrance.com/alpes-du-nord), [Skipass Météo](https://www.skipass.com/meteo/) for human interpretation, and [Bergfex](https://www.bergfex.com/) for quick snow maps and elevation views.
 
@@ -45,14 +48,17 @@ For a broader Alps cross-check strategy, use the national mountain-weather servi
 
 ## Universal forecast cross-checks
 
-Windy and Snow-Forecast are now shown for **all seven resorts**, regardless of country.
+Windy and Snow-Forecast are now shown for **all ten resorts**, regardless of country.
 
 - **Windy:** the dashboard creates a location-specific Windy map link using the selected resort's middle-elevation coordinates and opens the snow overlay. Choose/compare the available models inside Windy. Windy's URL parameter documentation describes links using an overlay plus latitude, longitude and zoom.
 - **Snow-Forecast:** the dashboard links to the resort's top-mountain forecast. These pages also provide selectable top / middle / base elevations where supported.
   - La Molina: [Snow-Forecast](https://www.snow-forecast.com/resorts/La-Molina/6day/top)
+  - La Masella: [Snow-Forecast](https://www.snow-forecast.com/resorts/Masella/6day/top)
   - Baqueira/Beret: [Snow-Forecast](https://www.snow-forecast.com/resorts/Baqueira-Beret/6day/top)
   - Grandvalira: [Pas de la Casa sector](https://www.snow-forecast.com/resorts/Pas-de-la-Casa/6day/top). Snow-Forecast lists Grandvalira as individual sectors rather than one combined domain forecast, so this is a representative sector link, not a whole-domain forecast.
   - Boí Taüll: [Snow-Forecast](https://www.snow-forecast.com/resorts/Boi-Taull/6day/top)
+  - Ordino Arcalís: [Snow-Forecast](https://www.snow-forecast.com/resorts/Ordino-Arcalis/6day/top)
+  - Pal Arinsal: [Snow-Forecast](https://www.snow-forecast.com/resorts/Pal-Arinsal/6day/top)
   - Les 2 Alpes: [Snow-Forecast](https://www.snow-forecast.com/resorts/Les-Deux-Alpes/6day/top)
   - Alpe d'Huez: [Snow-Forecast](https://www.snow-forecast.com/resorts/Alpe-d-Huez/6day/top)
   - Val Thorens: [Snow-Forecast](https://www.snow-forecast.com/resorts/Val-Thorens/6day/top)
@@ -80,8 +86,11 @@ The elevation values are representative base / middle / upper points for compari
 | Resort | Base | Middle | Upper |
 |---|---:|---:|---:|
 | La Molina | 1,667 m | 2,100 m | 2,537 m |
+| La Masella | 1,600 m | 2,150 m | 2,535 m |
 | Baqueira Beret | 1,470 m | 2,030 m | 2,580 m |
 | Grandvalira | 1,710 m | 2,200 m | 2,640 m |
+| Ordino Arcalís | 1,940 m | 2,228 m | 2,625 m |
+| Pal Arinsal | 1,550 m | 1,950 m | 2,560 m |
 | Boí Taüll | 2,040 m | 2,390 m | 2,751 m |
 | Les 2 Alpes | 1,650 m | 2,600 m | 3,500 m |
 | Alpe d'Huez | 1,860 m | 2,590 m | 3,330 m |
