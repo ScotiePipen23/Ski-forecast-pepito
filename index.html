@@ -88,6 +88,11 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .webcam-preview{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0d1d2c;min-height:320px;margin-bottom:12px}
 .webcam-preview iframe{display:block;width:100%;height:420px;border:0;background:#0d1d2c}
 .webcam-fallback{padding:10px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.webcam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
+.camera-tile{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#0b1421}
+.camera-tile iframe,.camera-tile img{display:block;width:100%;height:220px;border:0;object-fit:cover;background:#0d1d2c}
+.camera-tile figcaption{padding:8px 10px;font-size:11px;color:#d9ebfa}
+.camera-tile a{color:inherit;text-decoration:none}
 .heat-desktop{display:block}
 .heat-mobile{display:none}
 @media(max-width:720px){
@@ -125,6 +130,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .summary-text{font-size:17px}
   .webcam-preview{min-height:250px}
   .webcam-preview iframe{height:300px}
+  .webcam-grid{grid-template-columns:1fr;padding:7px}
+  .camera-tile iframe,.camera-tile img{height:210px}
   .chart-scroll{margin:8px -3px 0;min-height:260px}
   #snowChart{width:100%;min-width:0;height:auto;min-height:260px}
   .legend{font-size:10px;gap:10px}
@@ -328,6 +335,7 @@ const RESORTS={
    profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
    snowForecast:{title:'La Molina · 6-day forecast',url:'https://www.snow-forecast.com/resorts/La-Molina/6day/top',desc:'Forecast por elevación para La Molina.'},
    webcams:[{title:'La Molina · webcams oficiales',desc:'Cámaras de FGC y vistas de la estación.',url:'https://www.lamolina.cat/es/estacion/webcams/'},{title:'La Molina · cámaras por cotas',desc:'Comparativa de base, media y cima.',url:'https://www.infonieve.es/estacion-esqui/la-molina/webcams/'}],
+   cameraTiles:[{title:'Base · Cap de Comella inferior',url:'https://fgc.roundshot.com/cap-de-comella-inferior/'},{title:'Media · Cap de Comella superior',url:'https://fgc.roundshot.com/cap-de-comella-superior/'},{title:'Cima · Niu de l’Àliga',url:'https://fgc.roundshot.com/niu-de-l-aliga/'}],
    bands:[
     {name:'Base',alt:1667,lat:42.3370,lon:1.9415},
     {name:'Media',alt:2100,lat:42.3370,lon:1.9415},
@@ -346,6 +354,7 @@ const RESORTS={
    profileDesc:'Parte local de nieve, sectores, webcams y comentarios de usuarios.',
    snowForecast:{title:'Baqueira/Beret · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Baqueira-Beret/6day/top',desc:'Forecast por elevación para Baqueira/Beret.'},
    webcams:[{title:'Baqueira Beret · webcams oficiales',desc:'Cámaras de Baqueira, Beret y Bonaigua.',url:'https://www.baqueira.es/webcams'},{title:'Baqueira · cámaras por cotas',desc:'Contrasta la zona alta con la base.',url:'https://www.infonieve.es/estacion-esqui/baqueira-beret/webcams/'}],
+   cameraTiles:[{title:'Baqueira 2300 · cota alta',image:'https://baqueira-static.s3.eu-south-2.amazonaws.com/webcams/miniaturas/1-Baqueira-baqueira_2300_pos1-large.jpg',url:'https://www.baqueira.es/webcams'},{title:'Baqueira 2500 · cota alta',image:'https://baqueira-static.s3.eu-south-2.amazonaws.com/webcams/miniaturas/3-Baqueira-baqueira2500_pos7-large.jpg',url:'https://www.baqueira.es/webcams'},{title:'Beret–Blanhiblar · 2245m',image:'https://baqueira-static.s3.eu-south-2.amazonaws.com/webcams/miniaturas/3-Beret-beret_blanhiblar_2245_pos2-large.jpg',url:'https://www.baqueira.es/webcams'},{title:'Bonaigua · 2000m',image:'https://baqueira-static.s3.eu-south-2.amazonaws.com/webcams/miniaturas/4-Bonaigua-bonaigua_2000_pos9-large.jpg',url:'https://www.baqueira.es/webcams'}],
    bands:[
     {name:'Base',alt:1470,lat:42.69685,lon:0.93410},
     {name:'Media',alt:2030,lat:42.68454,lon:0.96278},
@@ -365,6 +374,7 @@ const RESORTS={
    profileDesc:'Parte local Infonieve y previsión oficial de Grandvalira por sectores.',
    snowForecast:{title:'Grandvalira · Pas de la Casa (sector)',url:'https://www.snow-forecast.com/resorts/Pas-de-la-Casa/6day/top',desc:'Página de Pas de la Casa; representa un sector, no todo el dominio Grandvalira.'},
    webcams:[{title:'Grandvalira · webcams oficiales',desc:'Encamp, Soldeu, Grau Roig y Pas de la Casa.',url:'https://www.grandvalira.com/es/estacion/webcams'},{title:'Grandvalira · estado de pistas',desc:'Cámaras junto con aperturas por sector.',url:'https://www.grandvalira.com/es/estacion/estado-pistas'}],
+   cameraTiles:[{title:'Pas de la Casa · 2540m',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15090&lg=es&c1=0'},{title:'Grau Roig',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15065&lg=es&c1=0'},{title:'Soldeu',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15045&lg=es&c1=0'},{title:'El Tarter',url:'https://webtv.feratel.com/webtv/?design=v5&cam=15061&lg=es&c1=0'}],
    bands:[
     {name:'Base',alt:1710,lat:42.5425,lon:1.7330},
     {name:'Media',alt:2200,lat:42.5425,lon:1.7330},
@@ -383,6 +393,7 @@ const RESORTS={
    profileDesc:'Parte local de nieve, aperturas, webcams y comentarios de usuarios.',
    snowForecast:{title:'Boi Taull · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Boi-Taull/6day/top',desc:'Forecast por elevación para Boí Taüll.'},
    webcams:[{title:'Boí Taüll · webcams oficiales',desc:'Vistas de la estación y sus cotas.',url:'https://www.boitaullresort.com/webcams/'},{title:'Boí Taüll · Infonieve',desc:'Cámaras y parte de nieve.',url:'https://www.infonieve.es/estacion-esqui/boi-taull/webcams/'}],
+   cameraTiles:[{title:'Cap TC Mulleres · 2270m',image:'https://app.projecte4estacions.com/snapshots/boi-taull-mulleres.jpg',url:'https://www.infonieve.es/estacion-esqui/boi-taull/webcams/'}],
    bands:[
     {name:'Base',alt:2040,lat:42.47789,lon:0.86818},
     {name:'Media',alt:2390,lat:42.47789,lon:0.86818},
@@ -400,6 +411,7 @@ const RESORTS={
    profileDesc:'Parte meteorológico oficial, estado del dominio y previsión Snow-Forecast.',
    snowForecast:{title:'Les Deux Alpes · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Les-Deux-Alpes/6day/top',desc:'Forecast por elevación para Les 2 Alpes.'},
    webcams:[{title:'Les 2 Alpes · webcams oficiales',desc:'Glacier 3400, Glacier 3200, Bellecombe y La Fée.',url:'https://www.les2alpes.com/hiver/live/webcams/'},{title:'Les 2 Alpes · info live',desc:'Webcams, pistas, remontes y meteo en directo.',url:'https://www.les2alpes.com/hiver/live/'}],
+   cameraTiles:[{title:'Glacier · 3400m',url:'https://www.skaping.com/les2alpes/3400m'},{title:'Glacier · 3200m',url:'https://www.skaping.com/les2alpes/3200m'},{title:'Bellecombe · 2700m',url:'https://www.skaping.com/les2alpes/bellecombe'},{title:'La Fée · 2600m',url:'https://www.skaping.com/les2alpes/la-fee'}],
    bands:[
     {name:'Base',alt:1650,lat:45.0077,lon:6.1256},
     {name:'Media',alt:2600,lat:45.0077,lon:6.1256},
@@ -419,6 +431,7 @@ const RESORTS={
    profileDesc:'Meteo oficial, webcams del dominio y previsión Snow-Forecast.',
    snowForecast:{title:'Alpe d’Huez · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Alpe-d-Huez/6day/top',desc:'Forecast por elevación para Alpe d’Huez.'},
    webcams:[{title:'Alpe d’Huez · webcams oficiales',desc:'Pic Blanc, Marmottes, Signal y sectores del dominio.',url:'https://www.alpedhuez.com/en/webcams'},{title:'Alpe d’Huez · webcam 2100m',desc:'Vista de la estación y condiciones en media cota.',url:'https://www.alpedhuez.com/en/webcam-from-2100m-alpe-dhuez/'}],
+   cameraTiles:[{title:'Pic Blanc · 3330m',url:'https://www.skaping.com/alpedhuez/pic-blanc'},{title:'Marmottes III · 3060m',url:'https://www.skaping.com/alpedhuez/3060m'},{title:'Signal · 2114m',url:'https://www.skaping.com/alpedhuez/lesignal'},{title:'Télécabine Pic Blanc · 2700m',url:'https://www.skaping.com/alpedhuez/2700m'}],
    bands:[
     {name:'Base',alt:1860,lat:45.0910,lon:6.0680},
     {name:'Media',alt:2590,lat:45.0910,lon:6.0680},
@@ -438,6 +451,7 @@ const RESORTS={
    profileDesc:'Meteo oficial, snow info, webcams y previsión Snow-Forecast.',
    snowForecast:{title:'Val Thorens · 6-day forecast',url:'https://www.snow-forecast.com/resorts/Val-Thorens/6day/top',desc:'Forecast por elevación para Val Thorens.'},
    webcams:[{title:'Val Thorens · webcams oficiales',desc:'Snowcam, Cime Caron, Funitel Thorens y Lac Blanc.',url:'https://www.valthorens.com/en/webcams/'},{title:'Val Thorens · webcams del dominio',desc:'Vistas de Val Thorens–Orelle y sectores altos.',url:'https://www.valthorens.com/en/infos-live/'}],
+   cameraTiles:[{title:'Centre station · Snow Cam',url:'https://www.skaping.com/valthorens/station'},{title:'Cime Caron · 3200m',url:'https://www.skaping.com/val-thorens/cime-caron'},{title:'Funitel Thorens',url:'https://www.skaping.com/valthorens/funitel-thorens'},{title:'Lac Blanc',url:'https://www.skaping.com/valthorens/lac-blanc'}],
    bands:[
     {name:'Base',alt:2300,lat:45.2970,lon:6.5810},
     {name:'Media',alt:2700,lat:45.2970,lon:6.5810},
@@ -472,7 +486,11 @@ function renderResortProfile(){
   $('snowForecastTitle').textContent='Snow-Forecast · '+resort.snowForecast.title+' ↗';
   $('snowForecastDesc').textContent=resort.snowForecast.desc;
   const webcamOverview=resort.webcams[0];
-  $('webcamPreview').innerHTML='<iframe src="'+esc(webcamOverview.url)+'" title="Vista de webcams de '+esc(resort.name)+'" loading="lazy" referrerpolicy="no-referrer"></iframe><div class="webcam-fallback">Si la vista no carga porque el sitio bloquea la inserción, abre directamente: <a href="'+esc(webcamOverview.url)+'" target="_blank" rel="noopener noreferrer">'+esc(webcamOverview.title)+' ↗</a></div>';
+  const cameraTiles=resort.cameraTiles||[];
+  $('webcamPreview').innerHTML=cameraTiles.length?'<div class="webcam-grid">'+cameraTiles.map(camera=>{
+    const media=camera.image?'<img src="'+esc(camera.image)+'" alt="'+esc(camera.title)+'" loading="lazy">':'<iframe src="'+esc(camera.url)+'" title="'+esc(camera.title)+'" loading="lazy" referrerpolicy="no-referrer"></iframe>';
+    return '<figure class="camera-tile"><a href="'+esc(camera.url)+'" target="_blank" rel="noopener noreferrer">'+media+'<figcaption>'+esc(camera.title)+' ↗</figcaption></a></figure>';
+  }).join('')+'</div><div class="webcam-fallback">Cada tarjeta es una cámara individual. Si un proveedor bloquea la vista integrada, abre la tarjeta para verla en su página original.</div>':'<div class="webcam-fallback">Este resort no expone feeds individuales estables para integrarlos aquí todavía. Abre el directorio oficial: <a href="'+esc(webcamOverview.url)+'" target="_blank" rel="noopener noreferrer">'+esc(webcamOverview.title)+' ↗</a></div>';
   $('webcamSources').innerHTML=resort.webcams.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
   $('localPill').textContent=currentId==='grandvalira'?'ANDORRA':(currentId==='les-2-alpes'||currentId==='alpe-dhuez'||currentId==='val-thorens'?'ALPES · FRANCIA':'PIRINEOS');
   $('localSources').innerHTML=resort.links.map(link=>'<a class="source-link" href="'+esc(link.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(link.title)+' ↗</strong><span>'+esc(link.desc)+'</span></a>').join('');
