@@ -86,6 +86,13 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .day-slot dl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:0;font-size:11px}
 .day-slot dt{color:var(--muted)}.day-slot dd{margin:0;text-align:right;color:#e3f2ff;font-weight:700}
 .day-note{margin-top:10px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(125px,1fr));gap:8px;overflow-x:auto;padding-bottom:4px}
+.week-day{background:#192b40;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:125px}
+.week-day h3{margin:0 0 7px;font-size:12px;color:#d9ebfa;text-transform:capitalize}
+.week-day .week-snow{font-size:20px;font-weight:850;color:#edf4fb;margin:5px 0 8px}
+.week-day dl{display:grid;grid-template-columns:1fr auto;gap:4px 6px;margin:0;font-size:10px}
+.week-day dt{color:var(--muted)}.week-day dd{margin:0;text-align:right;color:#e3f2ff;font-weight:750}
+.week-day .confidence{margin-top:10px;font-size:9px}
 .summary-card{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
 .summary-text{font-size:20px;line-height:1.35;color:#edf4fb;margin:8px 0 0;max-width:680px}
 .last-snow{border-left:1px solid var(--line);padding-left:18px}
@@ -134,6 +141,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .chart-summary span{display:block;font-size:10px;line-height:1.25;margin-top:4px}
   .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .day-slot{padding:10px}
+  .week-grid{grid-template-columns:repeat(7, minmax(145px,1fr));overflow-x:auto}
   .summary-card{grid-template-columns:1fr;gap:14px}
   .last-snow{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
   .summary-text{font-size:17px}
@@ -233,7 +241,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </header>
 
 <nav class="section-nav" id="sectionNav" aria-label="Navegación rápida">
-  <span class="nav-label">Ir a</span><a class="active" href="#section-24">24h</a><a href="#section-72">72h</a><a href="#section-cams">Webcams</a><a href="#section-altitude">Altitudes</a><a href="#section-models">Modelos</a><a href="#section-conditions">Condiciones</a><a href="#section-sources">Fuentes</a>
+  <span class="nav-label">Ir a</span><a class="active" href="#section-24">24h</a><a href="#section-72">72h</a><a href="#section-cams">Webcams</a><a href="#section-week">7 días</a><a href="#section-altitude">Altitudes</a><a href="#section-models">Modelos</a><a href="#section-conditions">Condiciones</a><a href="#section-sources">Fuentes</a>
 </nav>
 
 <section class="section summary-section" aria-labelledby="summaryTitle">
@@ -286,8 +294,17 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </section>
 
+<section class="section" id="section-week">
+  <div class="section-head"><div><h2>04 · Previsión de 7 días</h2><p class="section-sub">Resumen diario y confianza según el acuerdo entre modelos.</p></div><span class="pill">DIARIO</span></div>
+  <div class="card">
+    <div class="chart-head"><div class="alt-label" id="weekBand">Cota media</div><span class="note" style="margin:0">Cada día se calcula por separado</span></div>
+    <div class="week-grid" id="weekGrid"><p class="note">Selecciona una estación para cargar la previsión diaria.</p></div>
+    <p class="note">La primera tarjeta puede representar solo el resto del día. La confianza refleja la dispersión de las series disponibles para ese día; no es una probabilidad calibrada.</p>
+  </div>
+</section>
+
 <section class="section" id="section-altitude">
-  <div class="section-head"><div><h2>04 · ¿Dónde nevará?</h2><p class="section-sub">Nieve prevista cada 6 horas según altitud.</p></div></div>
+  <div class="section-head"><div><h2>05 · ¿Dónde nevará?</h2><p class="section-sub">Nieve prevista cada 6 horas según altitud.</p></div></div>
   <div class="card">
     <div class="heat-wrap" id="heatmap"><p class="note">Esperando datos.</p></div>
     <div class="heat-legend">
@@ -297,7 +314,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section" id="section-models">
-  <div class="section-head"><div><h2>05 · Acuerdo entre modelos</h2><p class="section-sub">Comparación de la nieve total prevista en 72h para la altitud seleccionada.</p></div></div>
+  <div class="section-head"><div><h2>06 · Acuerdo entre modelos</h2><p class="section-sub">Comparación de la nieve total prevista en 72h para la altitud seleccionada.</p></div></div>
   <div class="card conf-layout">
     <div>
       <div class="alt-label">Previsión central · P50</div>
@@ -310,7 +327,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section" id="section-conditions">
-  <div class="section-head"><div><h2>06 · Condiciones de montaña</h2><p class="section-sub">Lectura rápida para la cota seleccionada.</p></div></div>
+  <div class="section-head"><div><h2>07 · Condiciones de montaña</h2><p class="section-sub">Lectura rápida para la cota seleccionada.</p></div></div>
   <div class="conditions">
     <div class="condition"><span>Temperatura media · próximas 24h</span><strong id="temp24">— °C</strong></div>
     <div class="condition"><span>Racha máxima · próximas 24h</span><strong id="gust24">— km/h</strong></div>
@@ -319,7 +336,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section" id="section-sources">
-  <div class="section-head"><div><h2>07 · Forecast cross-checks</h2><p class="section-sub">Fuentes externas y regionales para contrastar la previsión.</p></div><span class="pill">TODAS LAS REGIONES</span></div>
+  <div class="section-head"><div><h2>08 · Forecast cross-checks</h2><p class="section-sub">Fuentes externas y regionales para contrastar la previsión.</p></div><span class="pill">TODAS LAS REGIONES</span></div>
   <div class="card">
     <div class="source-grid">
       <a class="source-link" id="windyLink" href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">
@@ -337,7 +354,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </section>
 
 <section class="section">
-  <div class="section-head"><div><h2 id="localTitle">08 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
+  <div class="section-head"><div><h2 id="localTitle">09 · Parte local y rider reports</h2><p class="section-sub" id="localSubtitle">Fuentes de nieve y observaciones de esquiadores.</p></div><span class="pill" id="localPill">FUENTE LOCAL</span></div>
   <div class="card">
     <div class="source-grid" id="localSources"></div>
     <p class="rider-note" id="localNote">Los informes de usuarios son observaciones subjetivas. Revisa siempre la fecha del parte y el sector descrito. No se mezclan con la predicción meteorológica.</p>
@@ -560,7 +577,7 @@ function renderResortProfile(){
   if(!resort)return;
   $('regionPill').textContent=resort.profile;
   $('profileDesc').textContent=resort.profileDesc;
-  $('localTitle').textContent='08 · Fuentes locales · '+resort.name;
+  $('localTitle').textContent='09 · Fuentes locales · '+resort.name;
   $('localSubtitle').textContent=resort.region+' · parte de nieve, comentarios y webcams.';
   const windyPoint=resort.bands[1];
   $('windyLink').href='https://www.windy.com/?snow,'+windyPoint.lat.toFixed(2)+','+windyPoint.lon.toFixed(2)+',9';
@@ -643,6 +660,53 @@ function confidenceFor(stats){
   if(stats.values.length<2||ratio>.8)return {label:'Confianza baja',className:'low'};
   if(ratio<=.35)return {label:'Confianza alta',className:''};
   return {label:'Confianza media',className:'medium'};
+}
+function dailyConfidence(pack,start,end){
+  const metrics=[
+    {key:'snowfall',mode:'sum',scale:1},
+    {key:'temperature_2m',mode:'avg',scale:8},
+    {key:'precipitation_probability',mode:'max',scale:50},
+    {key:'wind_gusts_10m',mode:'max',scale:40}
+  ];
+  const ratios=metrics.map(metric=>{
+    const stats=packStats(pack,metric.key,start,end,metric.mode);
+    if(stats.values.length<2||!Number.isFinite(stats.low)||!Number.isFinite(stats.high))return NaN;
+    return (stats.high-stats.low)/Math.max(metric.scale,Math.abs(stats.mid||0));
+  }).filter(Number.isFinite);
+  if(!ratios.length)return {label:'Confianza baja',className:'low'};
+  const ratio=ratios.reduce((sum,value)=>sum+value,0)/ratios.length;
+  if(ratio<=.35)return {label:'Confianza alta',className:''};
+  if(ratio<=.8)return {label:'Confianza media',className:'medium'};
+  return {label:'Confianza baja',className:'low'};
+}
+function renderWeekForecast(){
+  const pack=packs[selectedBand],dayAnchor=new Date(forecastStart);
+  dayAnchor.setHours(0,0,0,0);
+  $('weekBand').textContent=RESORTS[currentId].bands[selectedBand].name+' · '+RESORTS[currentId].bands[selectedBand].alt.toLocaleString('es-ES')+'m';
+  const days=[];
+  for(let i=0;i<7;i++){
+    const calendarStart=addHours(dayAnchor,i*24);
+    const start=i===0?forecastStart:calendarStart;
+    const stop=addHours(dayAnchor,(i+1)*24);
+    days.push({start,stop,index:i});
+  }
+  $('weekGrid').innerHTML=days.map(day=>{
+    const snow=packStats(pack,'snowfall',day.start,day.stop,'sum');
+    const temp=packStats(pack,'temperature_2m',day.start,day.stop,'avg');
+    const precip=packStats(pack,'precipitation_probability',day.start,day.stop,'max');
+    const gust=packStats(pack,'wind_gusts_10m',day.start,day.stop,'max');
+    const freeze=packStats(pack,'freezing_level_height',day.start,day.stop,'avg');
+    const code=packStats(pack,'weather_code',day.start,day.stop,'max');
+    const confidence=dailyConfidence(pack,day.start,day.stop);
+    const title=day.index===0?'Hoy · '+dateLabel(day.start):new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/Paris'}).format(day.start);
+    return '<article class="week-day"><h3>'+esc(title)+'</h3><div class="week-snow">'+fmt(snow.mid)+' cm</div><dl>'+
+      '<dt>Tiempo</dt><dd>'+esc(weatherLabel(code.mid))+'</dd>'+
+      '<dt>Temp. media</dt><dd>'+fmt(temp.mid)+' °C</dd>'+
+      '<dt>Precipitación</dt><dd>'+fmt(precip.mid,0)+' %</dd>'+
+      '<dt>Racha máxima</dt><dd>'+fmt(gust.mid,0)+' km/h</dd>'+
+      '<dt>Cota 0 °C</dt><dd>'+fmt(freeze.mid,0)+' m</dd></dl>'+
+      '<span class="confidence '+confidence.className+'">'+confidence.label+'</span></article>';
+  }).join('');
 }
 function renderSummary(){
   const pack=packs[selectedBand],end=addHours(forecastStart,24);
@@ -736,7 +800,7 @@ function renderChart(){
   $('snowChart').innerHTML=svg;
   const modelTotals=pack.models.map(m=>({name:modelName(m.id),value:modelMetric(m,'snowfall',forecastStart,end,'sum')}));
   renderAgreement(modelTotals,total72);
-  renderSummary();renderNextDay();renderConditions();
+  renderSummary();renderNextDay();renderWeekForecast();renderConditions();
   lastShareText='SKI FORECAST · '+RESORTS[currentId].name+'\\n'+$('updated').textContent+'\\nAltitud: '+RESORTS[currentId].bands[selectedBand].name+' '+RESORTS[currentId].bands[selectedBand].alt+'m\\nNieve próximas 24h: '+fmt(total24.mid)+' cm\\nNieve próximas 72h: '+fmt(total72.mid)+' cm\\nPico: '+$('peakWindow').textContent+'\\nFuentes meteorológicas: Open-Meteo; fuentes locales enlazadas en el dashboard.';
 }
 function renderAgreement(modelTotals,total){
@@ -814,6 +878,7 @@ function resetDashboard(){
   $('heatmap').innerHTML='<p class="note">Elige una estación para cargar la previsión.</p>';
   $('temp24').textContent='— °C';$('gust24').textContent='— km/h';$('vis24').textContent='— km';
   $('chartBand').textContent='Cota media';$('dayBand').textContent='Cota media';
+  $('weekBand').textContent='Cota media';$('weekGrid').innerHTML='<p class="note">Selecciona una estación para cargar la previsión diaria.</p>';
   $('run').disabled=true;$('share').disabled=true;
 }
 async function selectResort(id){
