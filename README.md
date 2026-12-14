@@ -23,8 +23,8 @@ The dashboard starts with a plain-language **24-hour TL;DR** and a model-agreeme
 
 1. **Next-day detail:** four explicit 6-hour windows over the next 24 hours, including snowfall, temperature, precipitation probability, wind direction/speed, gusts, freezing level, humidity and a weather-code summary.
 2. **72-hour timeline:** six fixed 6-hour snowfall bars, with base / middle / summit selection.
-3. **Live webcams:** immediately after the 72-hour view, with 2–4 individual camera tiles where the provider exposes stable camera players or thumbnails, plus direct official links as fallbacks.
-4. **Seven-day view:** one card per day with daily snowfall, temperature, precipitation, gusts, freezing level and a daily confidence level based on model dispersion.
+3. **Seven-day view:** one card per day with daily snowfall, temperature, precipitation, gusts, freezing level and a daily confidence level based on model dispersion.
+4. **Live webcams:** immediately after the seven-day view, with 2–4 individual camera tiles where the provider exposes stable camera players or thumbnails, plus direct official links as fallbacks.
 5. **Elevation heatmap:** 6-hour snowfall windows at three representative elevations.
 6. **Model comparison:** individual snowfall totals for available Météo-France, ECMWF IFS and ICON feeds, plus a median and minimum-to-maximum spread.
 7. **Mountain conditions:** average temperature, maximum gust and average visibility over the next 24 hours.
